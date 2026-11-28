@@ -447,6 +447,20 @@ This file is for the mod HUD draw functions
                 )
               )
             )
+          (('rule-board-speed) 
+            (set! label (text-id mod-hud-speed))
+            (set! value
+              (if (and *target* (mod-target-on-mode? 'board))
+                (string-format "~,,1f/~,,1f"
+                  (/ (-> *target* control ctrl-xz-vel) (meters 1))
+                  (/ (-> (mod-rule-info-get id) distance-goal) (meters 1))
+                  )
+                (string-format "-/~,,1f"
+                  (/ (-> (mod-rule-info-get id) distance-goal) (meters 1))
+                  )
+                )
+              )
+            )
           (('complication-get-a-grip) 
             (set! label (text-id mod-hud-death))
             (let* ((elapsed (- (current-time) (-> *MOD-rule-context-bank* get-a-grip-last-grab)))

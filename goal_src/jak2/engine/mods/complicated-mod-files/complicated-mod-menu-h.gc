@@ -98,6 +98,7 @@
     (rule-outlaw?                   symbol)
     (rule-model-citizen?            symbol)
     (rule-gunless?                  symbol)
+    (rule-board-speed?              symbol)
 
     ;; Complications
     (complication-brittle-bones?    symbol)
@@ -259,6 +260,7 @@
   (set! (-> obj rule-outlaw?)                   #t)
   (set! (-> obj rule-model-citizen?)            #t)
   (set! (-> obj rule-gunless?)                  #t)
+  (set! (-> obj rule-board-speed?)              #t)
 
   ;; Complications
   (set! (-> obj complication-brittle-bones?)    #t)
@@ -523,6 +525,7 @@
       (('rule-model-citizen) (-> *complicated-settings* rule-model-citizen?))
       (('rule-gunless) (-> *complicated-settings* rule-gunless?))
       (('complication-knockback) (-> *complicated-settings* complication-knockback?))
+      (('rule-board-speed) (-> *complicated-settings* rule-board-speed?))
       (else #t)
       )
     )
@@ -913,6 +916,18 @@
       :get-value-fn (lambda () (-> *complicated-settings* rule-stay-on-board?))
       :on-confirm (lambda ((val symbol))
         (set! (-> *complicated-settings* rule-stay-on-board?) val)
+        ;; (complicated-settings-save)
+        )
+      )
+    (new 'static 'mod-menu-generic-boolean-option
+      :name (text-id rule-board-speed-name)
+      :desc (text-id rule-board-speed-desc)
+      :rule-id 'rule-board-speed
+      :truthy-text (text-id progress-on)
+      :falsey-text (text-id progress-off)
+      :get-value-fn (lambda () (-> *complicated-settings* rule-board-speed?))
+      :on-confirm (lambda ((val symbol))
+        (set! (-> *complicated-settings* rule-board-speed?) val)
         ;; (complicated-settings-save)
         )
       )

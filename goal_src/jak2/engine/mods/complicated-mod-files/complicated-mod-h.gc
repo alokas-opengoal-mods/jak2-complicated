@@ -140,6 +140,7 @@ Process of adding a new condition:
     'rule-model-citizen
     'rule-gunless
     'complication-knockback
+    'rule-board-speed
     )
   )
 
@@ -794,6 +795,18 @@ Process of adding a new condition:
       :duration (seconds 60)
       :roll-weight 30
       :progress? #f
+      )
+    ;; rule-board-speed
+    (new 'static 'mod-rule
+      :name-text (text-id rule-board-speed-name)
+      :desc-text (text-id rule-board-speed-desc)
+      :rule-id 'rule-board-speed
+      :rule-type 'rule
+      :duration (seconds 30)
+      :roll-weight 25
+      :counter-goal 1
+      :distance-goal (meters 60)
+      :progress? #t
       )
     )
   )

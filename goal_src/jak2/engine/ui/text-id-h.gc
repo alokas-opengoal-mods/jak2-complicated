@@ -1003,6 +1003,8 @@
   (rule-model-citizen-desc #x503b)
   (rule-gunless-name #x503c)
   (rule-gunless-desc #x503d)
+  (rule-board-speed-name #x503e)
+  (rule-board-speed-desc #x503f)
 
   ;; Complications
   (complication-brittle-bones-name #x6000)
