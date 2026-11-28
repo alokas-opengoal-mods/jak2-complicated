@@ -921,6 +921,25 @@
   (none)
   )
 
+(defun mod-rule-update-closeup ()
+  (when (and (mod-rule-active? 'complication-closeup)
+            *target*
+            *camera*
+            *setting-control*
+            )
+    (let ((target-fov (* 182.04445 25)))
+      (when (!= (-> *setting-control* cam-current fov) target-fov)
+        (set-setting-by-param *setting-control* 'fov #f target-fov 0)
+        )
+      ;; (when (and (-> *camera* slave)
+      ;;           (!= (-> *camera* slave 0 fov) target-fov))
+      ;;   (set! (-> *camera* slave 0 fov) target-fov)
+      ;;   )
+      )
+    )
+  (none)
+  )
+
 (defun mod-rule-update-stay-on-board ()
   (when (mod-rule-active? 'rule-stay-on-board)
     (when (not (or (mod-target-on-mode? 'board)

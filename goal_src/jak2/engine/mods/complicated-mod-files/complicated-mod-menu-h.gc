@@ -157,6 +157,7 @@
     (complication-traffic-jam?      symbol)
     (complication-most-wanted?      symbol)
     (complication-knockback?        symbol)
+    (complication-closeup?          symbol)
     
     ;; Punishments
     (punishment-fall-damage?        symbol)
@@ -293,6 +294,7 @@
   (set! (-> obj complication-traffic-jam?)      #t)
   (set! (-> obj complication-most-wanted?)      #t)
   (set! (-> obj complication-knockback?)        #t)
+  (set! (-> obj complication-closeup?)          #t)
   
   ;; Punishments
   (set! (-> obj punishment-fall-damage?)        #t)
@@ -526,6 +528,7 @@
       (('rule-gunless) (-> *complicated-settings* rule-gunless?))
       (('complication-knockback) (-> *complicated-settings* complication-knockback?))
       (('rule-board-speed) (-> *complicated-settings* rule-board-speed?))
+      (('complication-closeup) (-> *complicated-settings* complication-closeup?))
       (else #t)
       )
     )
@@ -1270,6 +1273,18 @@
       :get-value-fn (lambda () (-> *complicated-settings* complication-pov?))
       :on-confirm (lambda ((val symbol))
         (set! (-> *complicated-settings* complication-pov?) val)
+        ;; (complicated-settings-save)
+        )
+      )
+    (new 'static 'mod-menu-generic-boolean-option
+      :name (text-id complication-closeup-name)
+      :desc (text-id complication-closeup-desc)
+      :rule-id 'complication-closeup
+      :truthy-text (text-id progress-on)
+      :falsey-text (text-id progress-off)
+      :get-value-fn (lambda () (-> *complicated-settings* complication-closeup?))
+      :on-confirm (lambda ((val symbol))
+        (set! (-> *complicated-settings* complication-closeup?) val)
         ;; (complicated-settings-save)
         )
       )

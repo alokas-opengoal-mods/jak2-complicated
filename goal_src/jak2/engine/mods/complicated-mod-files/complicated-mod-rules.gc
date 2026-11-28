@@ -1156,6 +1156,8 @@
           (not is-minigame?)
           )
         )
+      ;; (('complication-closeup)
+      ;;   )
       (else #t)
       )
     )

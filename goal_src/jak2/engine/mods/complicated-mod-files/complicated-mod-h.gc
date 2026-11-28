@@ -141,6 +141,7 @@ Process of adding a new condition:
     'rule-gunless
     'complication-knockback
     'rule-board-speed
+    'complication-closeup
     )
   )
 
@@ -807,6 +808,16 @@ Process of adding a new condition:
       :counter-goal 1
       :distance-goal (meters 60)
       :progress? #t
+      )
+    ;; complication-closeup
+    (new 'static 'mod-rule
+      :name-text (text-id complication-closeup-name)
+      :desc-text (text-id complication-closeup-desc)
+      :rule-id 'complication-closeup
+      :rule-type 'complication
+      :duration (seconds 45)
+      :roll-weight 50
+      :progress? #f
       )
     )
   )

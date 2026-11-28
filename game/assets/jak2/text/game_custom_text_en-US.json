@@ -509,6 +509,9 @@
   
   "603e": "Knockback",
   "603f": "Enemy attacks deal extra knockback.",
+  
+  "6040": "Closeup",
+  "6041": "The camera is zoomed in.",
 
 
   // Punishments

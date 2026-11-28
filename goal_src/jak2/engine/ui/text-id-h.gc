@@ -1067,6 +1067,8 @@
   (complication-most-wanted-desc #x603d)
   (complication-knockback-name #x603e)
   (complication-knockback-desc #x603f)
+  (complication-closeup-name #x6040)
+  (complication-closeup-desc #x6041)
 
   ;; Punishments
   (punishment-countdown-name #x7000)
