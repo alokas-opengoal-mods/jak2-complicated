@@ -818,6 +818,7 @@
     (target-board-handler proc argc message block)
     )
   :enter (behavior ((arg0 meters) (arg1 meters) (arg2 symbol))
+    (mod-rule-on-jump) ;; Mod change
     (if (= arg2 'hit)
         (set! arg2 #f)
         )
@@ -1351,6 +1352,7 @@
 (defstate target-board-wall-kick (target)
   :event target-board-handler
   :enter (behavior ((arg0 vector) (arg1 float))
+    (mod-rule-on-jump) ;; Mod change
     (sound-play "board-kick")
     (set! (-> self control transv quad) (-> arg0 quad))
     (vector-xz-normalize! (-> self control transv) (* 0.8 arg1))

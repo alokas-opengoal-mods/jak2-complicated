@@ -334,6 +334,7 @@
                     )
                   )
                 (when (cpad-pressed? 0 triangle)
+                  (mod-rule-on-jump) ;; Mod change
                   (cond
                     (s4-1
                       (when (send-event *target* 'change-mode 'pilot this 0 #f)
@@ -416,6 +417,7 @@
     (when (not (logtest? (rigid-body-object-flag jump-sound) (-> this flags)))
       (logior! (-> this flags) (rigid-body-object-flag jump-sound))
       (sound-play "bike-hop")
+      (mod-rule-on-jump) ;; Mod change
       )
     (logior! (-> this flags) (rigid-body-object-flag jump))
     )
