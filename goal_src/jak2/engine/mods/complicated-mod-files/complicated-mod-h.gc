@@ -352,8 +352,8 @@ Process of adding a new condition:
       :desc-text (text-id complication-butter-fingers-desc)
       :rule-id 'complication-butter-fingers
       :rule-type 'complication
-      :duration (seconds 60)
-      :roll-weight 52
+      :duration (seconds 45)
+      :roll-weight 25
       :progress? #f
       )
     ;; rule-sniper
@@ -363,7 +363,7 @@ Process of adding a new condition:
       :rule-id 'rule-sniper
       :rule-type 'rule
       :duration (seconds 60)
-      :roll-weight 50
+      :roll-weight 20
       :counter-goal 1
       :distance-goal (meters 60)
       :progress? #t
@@ -458,7 +458,7 @@ Process of adding a new condition:
       :rule-id 'rule-double-kill
       :rule-type 'rule
       :duration (seconds 45)
-      :roll-weight 50
+      :roll-weight 40
       :counter-goal 1
       :progress? #f
       )
@@ -577,7 +577,7 @@ Process of adding a new condition:
       :rule-id 'complication-sidekicked
       :rule-type 'complication
       :duration (seconds 45)
-      :roll-weight 40
+      :roll-weight 30
       :progress? #f
       )
     ;; complication-fast-target
@@ -647,8 +647,8 @@ Process of adding a new condition:
       :desc-text (text-id complication-pov-desc)
       :rule-id 'complication-pov
       :rule-type 'complication
-      :duration (seconds 60)
-      :roll-weight 40
+      :duration (seconds 90)
+      :roll-weight 50
       :progress? #f
       )
     ;; rule-green-light
@@ -699,7 +699,7 @@ Process of adding a new condition:
       :desc-text (text-id rule-trickster-desc)
       :rule-id 'rule-trickster
       :rule-type 'rule
-      :duration (seconds 30)
+      :duration (seconds 40)
       :counter-goal 25
       :roll-weight 30
       :progress? #t
