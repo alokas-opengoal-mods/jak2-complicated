@@ -361,8 +361,6 @@
           (logclear! (-> self draw status) (draw-control-status no-draw-bounds2))
           (mod-rule-invis-effect)
           )
-        (mod-rule-on-jump) ;; Mod change
-
         (if (send-event *target* 'end-mode)
             (go-virtual waiting)
             )

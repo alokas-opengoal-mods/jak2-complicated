@@ -1346,7 +1346,6 @@
 (defstate target-high-jump (target)
   :event target-jump-event-handler
   :enter (behavior ((arg0 float) (arg1 float) (arg2 object))
-    (mod-rule-on-jump) ;; Mod change
     (when (and (= (-> self control jump-kind) 'launch) (!= arg2 'launch))
       enter-state
       (let ((a0-3 (-> self control unknown-dword07))
@@ -1380,6 +1379,7 @@
     (set! (-> self control unknown-float35)
           (fmax 0.0 (fmin 0.5 (* 0.00008138021 (+ -409.6 (-> self control ctrl-xz-vel)))))
           )
+    (mod-rule-on-jump) ;; Mod change
     )
   :exit target-exit
   :trans (behavior ()
@@ -1489,6 +1489,7 @@
         (set! (-> self control mod-surface) *high-jump-mods*)
         )
       )
+    (mod-rule-on-jump) ;; Mod change
     )
   :exit target-exit
   :trans (behavior ()

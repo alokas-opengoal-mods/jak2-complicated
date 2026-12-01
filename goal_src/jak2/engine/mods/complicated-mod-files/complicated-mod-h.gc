@@ -143,6 +143,7 @@ Process of adding a new condition:
     'rule-board-speed
     'complication-closeup
     'complication-flip-swap
+    'complication-jump-heights
     )
   )
 
@@ -828,6 +829,16 @@ Process of adding a new condition:
       :rule-type 'complication
       :duration (seconds 45)
       :roll-weight 30
+      :progress? #f
+      )
+    ;; complication-jump-heights
+    (new 'static 'mod-rule
+      :name-text (text-id complication-jump-heights-name)
+      :desc-text (text-id complication-jump-heights-desc)
+      :rule-id 'complication-jump-heights
+      :rule-type 'complication
+      :duration (seconds 45)
+      :roll-weight 25
       :progress? #f
       )
     )

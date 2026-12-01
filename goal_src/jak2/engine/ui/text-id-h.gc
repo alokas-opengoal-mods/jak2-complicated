@@ -1071,6 +1071,8 @@
   (complication-closeup-desc #x6041)
   (complication-flip-swap-name #x6042)
   (complication-flip-swap-desc #x6043)
+  (complication-jump-heights-name #x6044)
+  (complication-jump-heights-desc #x6045)
 
   ;; Punishments
   (punishment-countdown-name #x7000)

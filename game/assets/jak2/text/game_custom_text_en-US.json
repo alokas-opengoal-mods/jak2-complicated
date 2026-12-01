@@ -508,13 +508,16 @@
   "603d": "Run.",
   
   "603e": "Knockback",
-  "603f": "Enemy attacks deal extra knockback.",
+  "603f": "Receive extra knockback from hits.",
   
   "6040": "Closeup",
   "6041": "The camera is zoomed in.",
   
   "6042": "Flip Swap",
   "6043": "Every jump toggles mirror world.",
+  
+  "6044": "Fluttering Heights",
+  "6045": "Every jump is a random height.",
 
 
   // Punishments

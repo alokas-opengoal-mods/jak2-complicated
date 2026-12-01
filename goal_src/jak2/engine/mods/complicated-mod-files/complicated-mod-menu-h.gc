@@ -159,6 +159,7 @@
     (complication-knockback?        symbol)
     (complication-closeup?          symbol)
     (complication-flip-swap?        symbol)
+    (complication-jump-heights?     symbol)
     
     ;; Punishments
     (punishment-fall-damage?        symbol)
@@ -300,6 +301,7 @@
   (set! (-> obj complication-knockback?)        #t)
   (set! (-> obj complication-closeup?)          #t)
   (set! (-> obj complication-flip-swap?)        #t)
+  (set! (-> obj complication-jump-heights?)     #t)
   
   ;; Punishments
   (set! (-> obj punishment-fall-damage?)        #t)
@@ -538,6 +540,7 @@
       (('rule-board-speed) (-> *complicated-settings* rule-board-speed?))
       (('complication-closeup) (-> *complicated-settings* complication-closeup?))
       (('complication-flip-swap) (-> *complicated-settings* complication-flip-swap?))
+      (('complication-jump-heights) (-> *complicated-settings* complication-jump-heights?))
       (else #t)
       )
     )
@@ -1369,6 +1372,18 @@
       :get-value-fn (lambda () (-> *complicated-settings* complication-flip-swap?))
       :on-confirm (lambda ((val symbol))
         (set! (-> *complicated-settings* complication-flip-swap?) val)
+        ;; (complicated-settings-save)
+        )
+      )
+    (new 'static 'mod-menu-generic-boolean-option
+      :name (text-id complication-jump-heights-name)
+      :desc (text-id complication-jump-heights-desc)
+      :rule-id 'complication-jump-heights
+      :truthy-text (text-id progress-on)
+      :falsey-text (text-id progress-off)
+      :get-value-fn (lambda () (-> *complicated-settings* complication-jump-heights?))
+      :on-confirm (lambda ((val symbol))
+        (set! (-> *complicated-settings* complication-jump-heights?) val)
         ;; (complicated-settings-save)
         )
       )

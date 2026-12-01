@@ -1341,10 +1341,20 @@
   (none)
   )
 
+(defun mod-rule-trigger-jump-heights ()
+  (when (mod-rule-active? 'complication-jump-heights)
+    (let ((mult (mod-rand-float-range 0.05 2.0)))
+      (mod-set-jump-heights mult)
+      )
+    )
+  (none)
+  )
+
 (defun mod-rule-on-jump ()
   (mod-rule-trigger-brittle-bones)
   (mod-rule-fail! 'rule-grounded)
   (mod-rule-trigger-flip-swap)
+  (mod-rule-trigger-jump-heights)
   (none)
   )
 

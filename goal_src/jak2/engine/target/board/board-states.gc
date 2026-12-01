@@ -2317,6 +2317,10 @@
       )
     )
   :enter (behavior ()
+    ;; Mod change
+    (when (not (focus-test? *target* in-air))
+      (mod-rule-on-jump)
+      )
     (set! (-> self board shock-offsetv) 0.0)
     (set-time! (-> self state-time))
     (logclear! (-> self control status) (collide-status on-surface on-ground touch-surface))
@@ -2541,6 +2545,10 @@
       (('pegasus)
        (go target-board-pegasus (the-as handle arg0))
        )
+      )
+    ;; Mod change
+    (when (not (focus-test? *target* in-air))
+      (mod-rule-on-jump)
       )
     (logclear! (-> self focus-status) (focus-status halfpipe))
     (set! (-> self board shock-offsetv) 0.0)

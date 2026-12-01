@@ -111,6 +111,7 @@
     'rule-outlaw                    'rule-model-citizen
     'complication-pov               'complication-closeup
     'complication-flip-swap         'complication-mirror
+    'complication-jump-heights      'complication-jak-rabbit
     )
   )
 
@@ -1168,6 +1169,8 @@
       ;; (('complication-closeup)
       ;;   )
       ;; (('complication-flip-swap)
+      ;;   )
+      ;; (('complication-jump-heights)
       ;;   )
       (else #t)
       )
