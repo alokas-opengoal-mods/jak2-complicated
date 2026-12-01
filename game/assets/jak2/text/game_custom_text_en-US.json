@@ -389,7 +389,7 @@
   "502b": "Electricute yourself.",
 
   "502c": "Green Light",
-  "502d": "Do not stop walking.",
+  "502d": "Do not stop moving.",
 
   "502e": "Push to Mute",
   "502f": "Destroy a propaganda speaker.",
@@ -558,10 +558,13 @@
   "701d": "Pause randomly for ~D__minutes",
   
   "701e": "Restart Mission",
-  "701f": "Restart Mission",
+  "701f": "Restart mission",
 
   "7020": "Trigger Discipline",
   "7021": "No jump spin shoot for ~D__minutes.",
+
+  "7022": "Lose Ammo",
+  "7023": "Lose all ammo for all guns.",
   
   //
 

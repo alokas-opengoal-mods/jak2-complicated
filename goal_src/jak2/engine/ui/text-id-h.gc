@@ -1103,6 +1103,8 @@
   (punishment-restart-mission-desc #x701f)
   (punishment-trigger-discipline-name #x7020)
   (punishment-trigger-discipline-desc #x7021)
+  (punishment-ammo-name #x7022)
+  (punishment-ammo-desc #x7023)
 )
 ;; ---text-id
 

@@ -839,9 +839,7 @@ Process of adding a new condition:
     'punishment-fall-damage
     'punishment-trip
     'punishment-edge
-    ;; 'punishment-money
     ;; 'punishment-warp
-    ;; 'punishment-revert-cell
     'punishment-extra-rule
     'punishment-crash
     'punishment-delay
@@ -859,6 +857,7 @@ Process of adding a new condition:
 
     'punishment-restart-mission
     'punishment-trigger-discipline
+    'punishment-ammo
     )
   )
 
@@ -999,6 +998,13 @@ Process of adding a new condition:
       :rule-id 'punishment-trigger-discipline
       :duration (seconds 180)
       :timed? #t
+      )
+    ;; punishment-ammo
+    (new 'static 'mod-punishment
+      :name-text (text-id punishment-ammo-name)
+      :desc-text (text-id punishment-ammo-desc)
+      :rule-id 'punishment-ammo
+      :timed? #f
       )
     )
   )

@@ -179,6 +179,7 @@
     (punishment-pause?              symbol)
     (punishment-restart-mission?    symbol)
     (punishment-trigger-discipline? symbol)
+    (punishment-ammo?               symbol)
 
     ;; Complicated settings
     (countdown-start-seconds        float)
@@ -313,6 +314,7 @@
   (set! (-> obj punishment-pause?)              #t)
   (set! (-> obj punishment-restart-mission?)    #t)
   (set! (-> obj punishment-trigger-discipline?) #t)
+  (set! (-> obj punishment-ammo?)               #t)
   0
   )
 
@@ -556,6 +558,7 @@
       (('punishment-pause) (-> *complicated-settings* punishment-pause?))
       (('punishment-restart-mission) (-> *complicated-settings* punishment-restart-mission?))
       (('punishment-trigger-discipline) (-> *complicated-settings* punishment-trigger-discipline?))
+      (('punishment-ammo) (-> *complicated-settings* punishment-ammo?))
       (else #t)
       )
     )
@@ -1543,6 +1546,18 @@
       :get-value-fn (lambda () (-> *complicated-settings* punishment-trigger-discipline?))
       :on-confirm (lambda ((val symbol))
         (set! (-> *complicated-settings* punishment-trigger-discipline?) val)
+        ;; (complicated-settings-save)
+        )
+      )
+    (new 'static 'mod-menu-generic-boolean-option
+      :name (text-id punishment-ammo-name)
+      :desc (text-id punishment-ammo-desc)
+      :rule-id 'punishment-ammo
+      :truthy-text (text-id progress-on)
+      :falsey-text (text-id progress-off)
+      :get-value-fn (lambda () (-> *complicated-settings* punishment-ammo?))
+      :on-confirm (lambda ((val symbol))
+        (set! (-> *complicated-settings* punishment-ammo?) val)
         ;; (complicated-settings-save)
         )
       )

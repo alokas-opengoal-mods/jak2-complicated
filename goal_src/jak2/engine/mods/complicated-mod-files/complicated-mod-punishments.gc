@@ -36,7 +36,7 @@
 
 (defun mod-start-timed-punishment ((id symbol))
   (let ((duration (mod-punishment-duration id)))
-    (when (> duration 0)
+    (when (-> (mod-punishment-info-get id) timed?)
       (let ((slot (mod-find-timed-punishment-slot id)))
         (when (< slot 0)
           (set! slot (mod-first-free-timed-punishment-slot))
@@ -218,6 +218,9 @@
       )
     (consider-punishment punishment-restart-mission 10)
     (consider-punishment punishment-trigger-discipline 10
+      (gun-owned? 'any)
+      )
+    (consider-punishment punishment-ammo 15
       (gun-owned? 'any)
       )
     selected
