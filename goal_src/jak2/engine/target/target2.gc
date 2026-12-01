@@ -638,6 +638,7 @@
 (defstate target-pole-flip-up-jump (target)
   :event target-standard-event-handler
   :enter (behavior ((arg0 float) (arg1 float))
+    (mod-rule-on-jump) ;; Mod change
     ((-> target-jump-forward enter) arg0 arg1)
     (set! (-> self control mod-surface) *forward-pole-jump-mods*)
     )
@@ -894,6 +895,7 @@
     )
   :exit (-> target-edge-grab exit)
   :code (behavior ((arg0 float) (arg1 float))
+    (mod-rule-on-jump) ;; Mod change
     (when (-> *edge-grab-info* pilot-edge-grab?)
       (set! arg0 (+ 8192.0 arg0))
       (set! arg1 (+ 8192.0 arg1))

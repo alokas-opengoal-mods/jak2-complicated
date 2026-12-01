@@ -1069,6 +1069,8 @@
   (complication-knockback-desc #x603f)
   (complication-closeup-name #x6040)
   (complication-closeup-desc #x6041)
+  (complication-flip-swap-name #x6042)
+  (complication-flip-swap-desc #x6043)
 
   ;; Punishments
   (punishment-countdown-name #x7000)

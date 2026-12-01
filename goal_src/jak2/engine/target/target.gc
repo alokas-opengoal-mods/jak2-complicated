@@ -1346,6 +1346,7 @@
 (defstate target-high-jump (target)
   :event target-jump-event-handler
   :enter (behavior ((arg0 float) (arg1 float) (arg2 object))
+    (mod-rule-on-jump) ;; Mod change
     (when (and (= (-> self control jump-kind) 'launch) (!= arg2 'launch))
       enter-state
       (let ((a0-3 (-> self control unknown-dword07))

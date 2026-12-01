@@ -142,6 +142,7 @@ Process of adding a new condition:
     'complication-knockback
     'rule-board-speed
     'complication-closeup
+    'complication-flip-swap
     )
   )
 
@@ -817,6 +818,16 @@ Process of adding a new condition:
       :rule-type 'complication
       :duration (seconds 45)
       :roll-weight 50
+      :progress? #f
+      )
+    ;; complication-flip-swap
+    (new 'static 'mod-rule
+      :name-text (text-id complication-flip-swap-name)
+      :desc-text (text-id complication-flip-swap-desc)
+      :rule-id 'complication-flip-swap
+      :rule-type 'complication
+      :duration (seconds 45)
+      :roll-weight 30
       :progress? #f
       )
     )

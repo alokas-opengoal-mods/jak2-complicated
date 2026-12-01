@@ -108,6 +108,9 @@
     'complication-sidekicked        'complication-get-a-grip
     'complication-sidekicked        'rule-keep-rolling
     'rule-green-light               'rule-red-light
+    'rule-outlaw                    'rule-model-citizen
+    'complication-pov               'complication-closeup
+    'complication-flip-swap         'complication-mirror
     )
   )
 
@@ -1163,6 +1166,8 @@
           )
         )
       ;; (('complication-closeup)
+      ;;   )
+      ;; (('complication-flip-swap)
       ;;   )
       (else #t)
       )

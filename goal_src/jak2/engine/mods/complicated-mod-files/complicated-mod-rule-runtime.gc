@@ -1334,9 +1334,17 @@
   (none)
   )
 
+(defun mod-rule-trigger-flip-swap ()
+  (when (mod-rule-active? 'complication-flip-swap)
+    (logxor! (-> *game-info* secrets) (game-secrets hflip-screen))
+    )
+  (none)
+  )
+
 (defun mod-rule-on-jump ()
   (mod-rule-trigger-brittle-bones)
   (mod-rule-fail! 'rule-grounded)
+  (mod-rule-trigger-flip-swap)
   (none)
   )
 

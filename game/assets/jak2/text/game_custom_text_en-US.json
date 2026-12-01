@@ -512,6 +512,9 @@
   
   "6040": "Closeup",
   "6041": "The camera is zoomed in.",
+  
+  "6042": "Flip Swap",
+  "6043": "Every jump toggles mirror world.",
 
 
   // Punishments

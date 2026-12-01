@@ -158,6 +158,7 @@
     (complication-most-wanted?      symbol)
     (complication-knockback?        symbol)
     (complication-closeup?          symbol)
+    (complication-flip-swap?        symbol)
     
     ;; Punishments
     (punishment-fall-damage?        symbol)
@@ -298,6 +299,7 @@
   (set! (-> obj complication-most-wanted?)      #t)
   (set! (-> obj complication-knockback?)        #t)
   (set! (-> obj complication-closeup?)          #t)
+  (set! (-> obj complication-flip-swap?)        #t)
   
   ;; Punishments
   (set! (-> obj punishment-fall-damage?)        #t)
@@ -535,6 +537,7 @@
       (('complication-knockback) (-> *complicated-settings* complication-knockback?))
       (('rule-board-speed) (-> *complicated-settings* rule-board-speed?))
       (('complication-closeup) (-> *complicated-settings* complication-closeup?))
+      (('complication-flip-swap) (-> *complicated-settings* complication-flip-swap?))
       (else #t)
       )
     )
@@ -1354,6 +1357,18 @@
       :get-value-fn (lambda () (-> *complicated-settings* complication-knockback?))
       :on-confirm (lambda ((val symbol))
         (set! (-> *complicated-settings* complication-knockback?) val)
+        ;; (complicated-settings-save)
+        )
+      )
+    (new 'static 'mod-menu-generic-boolean-option
+      :name (text-id complication-flip-swap-name)
+      :desc (text-id complication-flip-swap-desc)
+      :rule-id 'complication-flip-swap
+      :truthy-text (text-id progress-on)
+      :falsey-text (text-id progress-off)
+      :get-value-fn (lambda () (-> *complicated-settings* complication-flip-swap?))
+      :on-confirm (lambda ((val symbol))
+        (set! (-> *complicated-settings* complication-flip-swap?) val)
         ;; (complicated-settings-save)
         )
       )
