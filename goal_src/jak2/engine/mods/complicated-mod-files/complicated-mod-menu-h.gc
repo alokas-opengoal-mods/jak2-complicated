@@ -180,6 +180,8 @@
     (punishment-restart-mission?    symbol)
     (punishment-trigger-discipline? symbol)
     (punishment-ammo?               symbol)
+    (punishment-gunless?            symbol)
+    (punishment-boardless?          symbol)
 
     ;; Complicated settings
     (countdown-start-seconds        float)
@@ -315,6 +317,8 @@
   (set! (-> obj punishment-restart-mission?)    #t)
   (set! (-> obj punishment-trigger-discipline?) #t)
   (set! (-> obj punishment-ammo?)               #t)
+  (set! (-> obj punishment-gunless?)            #t)
+  (set! (-> obj punishment-boardless?)          #t)
   0
   )
 
@@ -559,6 +563,8 @@
       (('punishment-restart-mission) (-> *complicated-settings* punishment-restart-mission?))
       (('punishment-trigger-discipline) (-> *complicated-settings* punishment-trigger-discipline?))
       (('punishment-ammo) (-> *complicated-settings* punishment-ammo?))
+      (('punishment-gunless) (-> *complicated-settings* punishment-gunless?))
+      (('punishment-boardless) (-> *complicated-settings* punishment-boardless?))
       (else #t)
       )
     )
@@ -1558,6 +1564,30 @@
       :get-value-fn (lambda () (-> *complicated-settings* punishment-ammo?))
       :on-confirm (lambda ((val symbol))
         (set! (-> *complicated-settings* punishment-ammo?) val)
+        ;; (complicated-settings-save)
+        )
+      )
+    (new 'static 'mod-menu-generic-boolean-option
+      :name (text-id punishment-gunless-name)
+      :desc (text-id punishment-gunless-desc)
+      :rule-id 'punishment-gunless
+      :truthy-text (text-id progress-on)
+      :falsey-text (text-id progress-off)
+      :get-value-fn (lambda () (-> *complicated-settings* punishment-gunless?))
+      :on-confirm (lambda ((val symbol))
+        (set! (-> *complicated-settings* punishment-gunless?) val)
+        ;; (complicated-settings-save)
+        )
+      )
+    (new 'static 'mod-menu-generic-boolean-option
+      :name (text-id punishment-boardless-name)
+      :desc (text-id punishment-boardless-desc)
+      :rule-id 'punishment-boardless
+      :truthy-text (text-id progress-on)
+      :falsey-text (text-id progress-off)
+      :get-value-fn (lambda () (-> *complicated-settings* punishment-boardless?))
+      :on-confirm (lambda ((val symbol))
+        (set! (-> *complicated-settings* punishment-boardless?) val)
         ;; (complicated-settings-save)
         )
       )

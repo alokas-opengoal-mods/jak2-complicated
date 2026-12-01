@@ -858,6 +858,8 @@ Process of adding a new condition:
     'punishment-restart-mission
     'punishment-trigger-discipline
     'punishment-ammo
+    'punishment-gunless
+    'punishment-boardless
     )
   )
 
@@ -1005,6 +1007,22 @@ Process of adding a new condition:
       :desc-text (text-id punishment-ammo-desc)
       :rule-id 'punishment-ammo
       :timed? #f
+      )
+    ;; punishment-gunless
+    (new 'static 'mod-punishment
+      :name-text (text-id punishment-gunless-name)
+      :desc-text (text-id punishment-gunless-desc)
+      :rule-id 'punishment-gunless
+      :duration (seconds 120)
+      :timed? #t
+      )
+    ;; 'punishment-boardless
+    (new 'static 'mod-punishment
+      :name-text (text-id punishment-boardless-name)
+      :desc-text (text-id punishment-boardless-desc)
+      :rule-id 'punishment-boardless
+      :duration (seconds 120)
+      :timed? #t
       )
     )
   )

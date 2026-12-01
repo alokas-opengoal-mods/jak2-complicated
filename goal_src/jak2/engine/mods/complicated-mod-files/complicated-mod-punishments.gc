@@ -49,6 +49,7 @@
         )
       )
     )
+  (mod-reapply-punishment id)
   (none)
   )
 
@@ -78,6 +79,12 @@
       )
     (('punishment-iframes) 
       (set! (-> *TARGET-bank* hit-invulnerable-timeout) (seconds 3))
+      )
+    (('punishment-gunless)
+      (logior! (-> *game-info* features) (game-feature gun))
+      )
+    (('punishment-boardless)
+      (logior! (-> *game-info* features) (game-feature board))
       )
     )
   (none)
@@ -222,6 +229,17 @@
       )
     (consider-punishment punishment-ammo 15
       (gun-owned? 'any)
+      )
+    (consider-punishment punishment-gunless 10
+      (gun-owned? 'any)
+      )
+    (consider-punishment punishment-boardless 20
+      (logtest? (-> *game-info* features) (game-feature board))
+      (not (task-node-open? (game-task-node stadium-board1-board)))
+      (not (task-node-open? (game-task-node stadium-board1-training)))
+      (not (task-node-open? (game-task-node stadium-board1-training-judge)))
+      (not (task-node-open? (game-task-node stadium-board1-done)))
+      (not (task-node-open? (game-task-node stadium-board1-resolution)))
       )
     selected
     )

@@ -192,6 +192,13 @@ an orb |#
         )
       )
     )
+  (dotimes (slot *mod-timed-punishment-slot-count*)
+    (let ((id (-> (-> *MOD-punishment-bank* timed-punishments) slot)))
+      (when (mod-timed-punishment-active? id)
+        (mod-reapply-punishment id)
+        )
+      )
+    )
   (none)
   )
 

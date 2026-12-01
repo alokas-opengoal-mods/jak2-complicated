@@ -565,6 +565,12 @@
 
   "7022": "Lose Ammo",
   "7023": "Lose all ammo for all guns.",
+
+  "7024": "Gunless",
+  "7025": "No guns for ~D__minutes.",
+
+  "7026": "Boardless",
+  "7027": "No JET-Board for ~D__minutes.",
   
   //
 

@@ -1105,6 +1105,10 @@
   (punishment-trigger-discipline-desc #x7021)
   (punishment-ammo-name #x7022)
   (punishment-ammo-desc #x7023)
+  (punishment-gunless-name #x7024)
+  (punishment-gunless-desc #x7025)
+  (punishment-boardless-name #x7026)
+  (punishment-boardless-desc #x7027)
 )
 ;; ---text-id
 
