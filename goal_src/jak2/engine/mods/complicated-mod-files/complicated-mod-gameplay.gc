@@ -7,304 +7,333 @@
 
 
 (define *mod-trivia-questions*
-  (new 'static
-       'boxed-array
-       :type
-       string
-       "WHICH LEVEL HAS NO YELLOW ECO VENT?"
-       "WHAT COLOR IS THE FISHERMAN\c12S BANDANA?"
-       "HOW MANY MOTHER SPIDERS ARE IN SPIDER CAVE?"
-       "WHAT IS PRECURSOR BASIN\c12S INTERNAL NAME?"
-       "HOW MANY SCOUT FLIES ARE THERE IN TOTAL?"
-       "WHAT IS THE WORLD\c12S LARGEST OCEAN?"
-       "WHAT IS THE LARGEST BONE IN THE HUMAN BODY?"
-       "WHAT IS THE SMALLEST PRIME NUMBER?"
-       "WHAT IS THE CAPITAL OF IRELAND?"
-       "WHICH CONTINENT HAS THE MOST COUNTRIES?"
-       "WHAT PLANET IS CLOSEST TO THE SUN?"
-       "WHICH BLOOD TYPE IS THE UNIVERSAL DONOR?"
-       "WHICH VITAMIN IS PRODUCED BY SUNLIGHT?"
-       "HOW MANY DEGREES ARE IN A CIRCLE?"
-       "HOW MANY POINTS IS A TOUCHDOWN WORTH?"
-       "WHO DEVELOPED THE THEORY OF RELATIVITY?"
-       "WHAT IS THE CURRENCY OF JAPAN?"
-       "WHAT IS THE BOILING POINT OF WATER IN CELSIUS?"
-       "IN POKEMON, FAIRY IS WEAK TO WHAT TYPE?"
-       "WHAT IS THE SQUARE ROOT OF 196?"
-       "WHAT ERA DID THE DINOSAURS LIVE IN?"
-       "WHAT IS THE MAIN INGREDIENT IN SAUERKRAUT?"
-       "WHAT IS THE MAIN INGREDIENT IN GUACAMOLE?"
-       "WHAT YEAR DID THE FIRST SUPER MARIO BROS. RELEASE?"
-       "WHAT IS THE MAIN CURRENCY IN ANIMAL CROSSING?"
-       "WHO PAINTED THE MONA LISA?"
-       "HOW MANY INCHES ARE IN A FOOT?"
-       "WHAT TYPE IS THE POKEMON PSYDUCK?"
-       "WHAT IS THE NAME OF THE BOY LEFT HOME ALONE?"
-       "WHAT IS THE BEST-SELLING VIDEO GAME OF ALL TIME?"
-       "WHICH LEVEL HAS NO BLUE ECO VENT?"
-       "WHICH OF THESE IS A LEAP YEAR?"
-       "WHAT IS A GROUP OF CROWS CALLED?"
-       "WHICH OF THESE IS SPELLED INCORRECTLY?"
-       "WHAT CENTURY DID THE DODO BIRD BECOME EXTINCT?"
-       "WHAT YEAR DID THE FIRST IPHONE RELEASE?"
-       "WHAT DO KNOTS MEASURE?"
-       "WHAT COLOR IS THE CROSS ON FINLAND\c12S FLAG?"
-       "WHICH U.S. STATE IS WEST OF MISSISSIPPI?"
-       "ACROPHOBIA IS THE FEAR OF WHAT?"
-       "HOW MANY RULES HAVE YOU BROKEN THIS RUN?"
-       "WHAT SUIT IS THE CARD ON THE GAMBLER\c12S HAT?"
-       "WHICH OF THESE SHAPES HAS THE MOST SIDES?"
-       "WHAT COLOR IS NOT FOUND ON A RUBIK\c12S CUBE?"
-       "WHO SCULPTED DAVID?"
-       "WHAT IS THE CAPITAL OF CANADA?"
-       "WHO DIRECTED THE SHINING?"
-       "HOW MANY ORBS HAVE YOU COLLECTED THIS RUN?"))
+  (new 'static 'boxed-array :type string
+    "WHICH LEVEL HAS NO YELLOW ECO VENT?"
+    "WHAT COLOR IS THE FISHERMAN\c12S BANDANA?"
+    "HOW MANY MOTHER SPIDERS ARE IN SPIDER CAVE?"
+    "WHAT IS PRECURSOR BASIN\c12S INTERNAL NAME?"
+    "HOW MANY SCOUT FLIES ARE THERE IN TOTAL?"
+    "WHAT IS THE WORLD\c12S LARGEST OCEAN?"
+    "WHAT IS THE LARGEST BONE IN THE HUMAN BODY?"
+    "WHAT IS THE SMALLEST PRIME NUMBER?"
+    "WHAT IS THE CAPITAL OF IRELAND?"
+    "WHICH CONTINENT HAS THE MOST COUNTRIES?"
+    "WHAT PLANET IS CLOSEST TO THE SUN?"
+    "WHICH BLOOD TYPE IS THE UNIVERSAL DONOR?"
+    "WHICH VITAMIN IS PRODUCED BY SUNLIGHT?"
+    "HOW MANY DEGREES ARE IN A CIRCLE?"
+    "HOW MANY POINTS IS A TOUCHDOWN WORTH?"
+    "WHO DEVELOPED THE THEORY OF RELATIVITY?"
+    "WHAT IS THE CURRENCY OF JAPAN?"
+    "WHAT IS THE BOILING POINT OF WATER IN CELSIUS?"
+    "IN POKEMON, FAIRY IS WEAK TO WHAT TYPE?"
+    "WHAT IS THE SQUARE ROOT OF 196?"
+    "WHAT ERA DID THE DINOSAURS LIVE IN?"
+    "WHAT IS THE MAIN INGREDIENT IN SAUERKRAUT?"
+    "WHAT IS THE MAIN INGREDIENT IN GUACAMOLE?"
+    "WHAT YEAR DID THE FIRST SUPER MARIO BROS. RELEASE?"
+    "WHAT IS THE MAIN CURRENCY IN ANIMAL CROSSING?"
+    "WHO PAINTED THE MONA LISA?"
+    "HOW MANY INCHES ARE IN A FOOT?"
+    "WHAT TYPE IS THE POKEMON PSYDUCK?"
+    "WHAT IS THE NAME OF THE BOY LEFT HOME ALONE?"
+    "WHAT IS THE BEST-SELLING VIDEO GAME OF ALL TIME?"
+    "WHICH LEVEL HAS NO BLUE ECO VENT?"
+    "WHICH OF THESE IS A LEAP YEAR?"
+    "WHAT IS A GROUP OF CROWS CALLED?"
+    "WHICH OF THESE IS SPELLED INCORRECTLY?"
+    "WHAT CENTURY DID THE DODO BIRD BECOME EXTINCT?"
+    "WHAT YEAR DID THE FIRST IPHONE RELEASE?"
+    "WHAT DO KNOTS MEASURE?"
+    "WHAT COLOR IS THE CROSS ON FINLAND\c12S FLAG?"
+    "WHICH U.S. STATE IS WEST OF MISSISSIPPI?"
+    "ACROPHOBIA IS THE FEAR OF WHAT?"
+    "HOW MANY RULES HAVE YOU BROKEN THIS RUN?"
+    "WHAT SUIT IS THE CARD ON THE GAMBLER\c12S HAT?"
+    "WHICH OF THESE SHAPES HAS THE MOST SIDES?"
+    "WHAT COLOR IS NOT FOUND ON A RUBIK\c12S CUBE?"
+    "WHO SCULPTED DAVID?"
+    "WHAT IS THE CAPITAL OF CANADA?"
+    "WHO DIRECTED THE SHINING?"
+    "HOW MANY ORBS HAVE YOU COLLECTED THIS RUN?"
+    )
+  )
 
 (define *mod-trivia-choices*
-  (new 'static
-       'boxed-array
-       :type
-       string
-       "LOST PRECURSOR CITY"
-       "SNOWY MOUNTAIN"
-       "SPIDER CAVE"
-       "CITADEL"
-       "RED"
-       "BLUE"
-       "ORANGE"
-       "GREEN"
-       "7"
-       "8"
-       "9"
-       "10"
-       "ROLLING"
-       "RACER"
-       "HILLS"
-       "BASIN"
-       "96"
-       "104"
-       "112"
-       "114"
-       "PACIFIC"
-       "ATLANTIC"
-       "INDIAN"
-       "ARCTIC"
-       "FEMUR"
-       "TIBIA"
-       "HUMERUS"
-       "PELVIS"
-       "1"
-       "2"
-       "3"
-       "4"
-       "DUBLIN"
-       "BELFAST"
-       "CORK"
-       "GALWAY"
-       "AFRICA"
-       "ASIA"
-       "EUROPE"
-       "SOUTH AMERICA"
-       "MERCURY"
-       "VENUS"
-       "EARTH"
-       "MARS"
-       "O-"
-       "A+"
-       "B-"
-       "AB+"
-       "A"
-       "B"
-       "C"
-       "D"
-       "45"
-       "90"
-       "180"
-       "360"
-       "3"
-       "5"
-       "6"
-       "8"
-       "ALBERT EINSTEIN"
-       "ISAAC NEWTON"
-       "GALILEO GALILEI"
-       "NIKOLA TESLA"
-       "YEN"
-       "PESO"
-       "EURO"
-       "WON"
-       "90"
-       "100"
-       "110"
-       "120"
-       "STEEL"
-       "FIRE"
-       "DARK"
-       "PSYCHIC"
-       "11"
-       "12"
-       "13"
-       "14"
-       "MESOZOIC"
-       "PALEOZOIC"
-       "CENOZOIC"
-       "PRECAMBRIAN"
-       "CABBAGE"
-       "LETTUCE"
-       "KALE"
-       "SPINACH"
-       "AVOCADO"
-       "TOMATO"
-       "ONION"
-       "ZUCCHINI"
-       "1980"
-       "1983"
-       "1985"
-       "1987"
-       "BELLS"
-       "STARS"
-       "COINS"
-       "RUPEES"
-       "LEONARDO DA VINCI"
-       "MICHELANGELO"
-       "VINCENT VAN GOGH"
-       "PABLO PICASSO"
-       "10"
-       "12"
-       "14"
-       "16"
-       "WATER"
-       "PSYCHIC"
-       "NORMAL"
-       "FLYING"
-       "KEVIN"
-       "ANDY"
-       "RICHIE"
-       "CHARLIE"
-       "MINECRAFT"
-       "TETRIS"
-       "GTA V"
-       "SKYRIM"
-       "SNOWY MOUNTAIN"
-       "BOGGY SWAMP"
-       "FORBIDDEN JUNGLE"
-       "LOST PRECURSOR CITY"
-       "2020"
-       "2046"
-       "2100"
-       "2200"
-       "MURDER"
-       "PARLIAMENT"
-       "FLOCK"
-       "SCHOOL"
-       "ACCOMODATE"
-       "RECEIVE"
-       "PRIVILEGE"
-       "SEPARATE"
-       "17TH"
-       "18TH"
-       "19TH"
-       "20TH"
-       "2005"
-       "2006"
-       "2007"
-       "2008"
-       "SPEED"
-       "DISTANCE"
-       "TIME"
-       "ANGLE"
-       "BLUE"
-       "WHITE"
-       "RED"
-       "BLACK"
-       "ARKANSAS"
-       "OHIO"
-       "ALABAMA"
-       "INDIANA"
-       "HEIGHTS"
-       "OPEN SPACES"
-       "FLYING"
-       "CROWDS"
-       ;; q-idx 40 is dynamic
-       "UNUSED"
-       "UNUSED"
-       "UNUSED"
-       "UNUSED"
-       "SPADES"
-       "HEARTS"
-       "DIAMONDS"
-       "CLUBS"
-       "NONAGON"
-       "HEXAGON"
-       "HEPTAGON"
-       "OCTAGON"
-       "PURPLE"
-       "ORANGE"
-       "YELLOW"
-       "WHITE"
-       "MICHELANGELO"
-       "DONATELLO"
-       "LEONARDO DA VINCI"
-       "AUGUSTE RODIN"
-       "OTTAWA"
-       "MONTREAL"
-       "TORONTO"
-       "VANCOUVER"
-       "STANLEY KUBRICK"
-       "MARTIN SCORSESE"
-       "QUENTIN TARANTINO"
-       "WOODY ALLEN"
-       ;; q-idx 47 is dynamic
-       "UNUSED"
-       "UNUSED"
-       "UNUSED"
-       "UNUSED"))
+  (new 'static 'boxed-array :type string
+    "LOST PRECURSOR CITY"
+    "SNOWY MOUNTAIN"
+    "SPIDER CAVE"
+    "CITADEL"
+    "RED"
+    "BLUE"
+    "ORANGE"
+    "GREEN"
+    "7"
+    "8"
+    "9"
+    "10"
+    "ROLLING"
+    "RACER"
+    "HILLS"
+    "BASIN"
+    "96"
+    "104"
+    "112"
+    "114"
+    "PACIFIC"
+    "ATLANTIC"
+    "INDIAN"
+    "ARCTIC"
+    "FEMUR"
+    "TIBIA"
+    "HUMERUS"
+    "PELVIS"
+    "1"
+    "2"
+    "3"
+    "4"
+    "DUBLIN"
+    "BELFAST"
+    "CORK"
+    "GALWAY"
+    "AFRICA"
+    "ASIA"
+    "EUROPE"
+    "SOUTH AMERICA"
+    "MERCURY"
+    "VENUS"
+    "EARTH"
+    "MARS"
+    "O-"
+    "A+"
+    "B-"
+    "AB+"
+    "A"
+    "B"
+    "C"
+    "D"
+    "45"
+    "90"
+    "180"
+    "360"
+    "3"
+    "5"
+    "6"
+    "8"
+    "ALBERT EINSTEIN"
+    "ISAAC NEWTON"
+    "GALILEO GALILEI"
+    "NIKOLA TESLA"
+    "YEN"
+    "PESO"
+    "EURO"
+    "WON"
+    "90"
+    "100"
+    "110"
+    "120"
+    "STEEL"
+    "FIRE"
+    "DARK"
+    "PSYCHIC"
+    "11"
+    "12"
+    "13"
+    "14"
+    "MESOZOIC"
+    "PALEOZOIC"
+    "CENOZOIC"
+    "PRECAMBRIAN"
+    "CABBAGE"
+    "LETTUCE"
+    "KALE"
+    "SPINACH"
+    "AVOCADO"
+    "TOMATO"
+    "ONION"
+    "ZUCCHINI"
+    "1980"
+    "1983"
+    "1985"
+    "1987"
+    "BELLS"
+    "STARS"
+    "COINS"
+    "RUPEES"
+    "LEONARDO DA VINCI"
+    "MICHELANGELO"
+    "VINCENT VAN GOGH"
+    "PABLO PICASSO"
+    "10"
+    "12"
+    "14"
+    "16"
+    "WATER"
+    "PSYCHIC"
+    "NORMAL"
+    "FLYING"
+    "KEVIN"
+    "ANDY"
+    "RICHIE"
+    "CHARLIE"
+    "MINECRAFT"
+    "TETRIS"
+    "GTA V"
+    "SKYRIM"
+    "SNOWY MOUNTAIN"
+    "BOGGY SWAMP"
+    "FORBIDDEN JUNGLE"
+    "LOST PRECURSOR CITY"
+    "2020"
+    "2046"
+    "2100"
+    "2200"
+    "MURDER"
+    "PARLIAMENT"
+    "FLOCK"
+    "SCHOOL"
+    "ACCOMODATE"
+    "RECEIVE"
+    "PRIVILEGE"
+    "SEPARATE"
+    "17TH"
+    "18TH"
+    "19TH"
+    "20TH"
+    "2005"
+    "2006"
+    "2007"
+    "2008"
+    "SPEED"
+    "DISTANCE"
+    "TIME"
+    "ANGLE"
+    "BLUE"
+    "WHITE"
+    "RED"
+    "BLACK"
+    "ARKANSAS"
+    "OHIO"
+    "ALABAMA"
+    "INDIANA"
+    "HEIGHTS"
+    "OPEN SPACES"
+    "FLYING"
+    "CROWDS"
+    ;; q-idx 40 is dynamic
+    "UNUSED"
+    "UNUSED"
+    "UNUSED"
+    "UNUSED"
+    "SPADES"
+    "HEARTS"
+    "DIAMONDS"
+    "CLUBS"
+    "NONAGON"
+    "HEXAGON"
+    "HEPTAGON"
+    "OCTAGON"
+    "PURPLE"
+    "ORANGE"
+    "YELLOW"
+    "WHITE"
+    "MICHELANGELO"
+    "DONATELLO"
+    "LEONARDO DA VINCI"
+    "AUGUSTE RODIN"
+    "OTTAWA"
+    "MONTREAL"
+    "TORONTO"
+    "VANCOUVER"
+    "STANLEY KUBRICK"
+    "MARTIN SCORSESE"
+    "QUENTIN TARANTINO"
+    "WOODY ALLEN"
+    ;; q-idx 47 is dynamic
+    "UNUSED"
+    "UNUSED"
+    "UNUSED"
+    "UNUSED"
+    )
+  )
 
 (define *mod-trivia-questions-used* (new 'global 'boxed-array symbol (length *mod-trivia-questions*)))
 
 (defun mod-trivia-clear-used ()
-  (let ((i 0)) (while (< i (length *mod-trivia-questions*)) (set! (-> *mod-trivia-questions-used* i) #f) (+! i 1)))
-  (none))
+  (let ((i 0))
+    (while (< i (length *mod-trivia-questions*))
+      (set! (-> *mod-trivia-questions-used* i) #f)
+      (+! i 1)
+      )
+    )
+  (none)
+  )
 
 (defun mod-trivia-question-valid? ((idx int))
-  (cond
-    ;; ((= idx 9999) (> (-> *game-info* total-deaths) 0))
-    ((= idx 40) (> (-> *MOD-stats-bank* rules-broken) 0))
-    ;; ((= idx 47) (> (-> *game-info* money-total) 150.0))
-    (else #t)))
+  (case idx
+    ;; ((9999) (> (-> *game-info* total-deaths) 0))
+    ((40) (> (-> *MOD-stats-bank* rules-broken) 0))
+    ;; ((47) (> (-> *game-info* money-total) 150.0))
+    (else #t)
+    )
+  )
 
 (defun mod-trivia-pick-question ()
   (let ((count (length *mod-trivia-questions*))
         (all-used? #t)
-        (i 0))
+        (i 0)
+        )
     (while (< i count)
-      (when (and (not (-> *mod-trivia-questions-used* i)) (mod-trivia-question-valid? i))
-        (set! all-used? #f))
-      (+! i 1))
+      (when (and (not (-> *mod-trivia-questions-used* i)) 
+                 (mod-trivia-question-valid? i)
+                 )
+        (set! all-used? #f)
+        )
+      (+! i 1)
+      )
     (when all-used?
-      (mod-trivia-clear-used))
+      (mod-trivia-clear-used)
+      )
     (let ((idx (mod-rand-int-range 0 count)))
-      (while (or (-> *mod-trivia-questions-used* idx) (not (mod-trivia-question-valid? idx)))
-        (set! idx (mod-rand-int-range 0 count)))
+      (while (or (-> *mod-trivia-questions-used* idx)
+                 (not (mod-trivia-question-valid? idx))
+                 )
+        (set! idx (mod-rand-int-range 0 count))
+        )
       (set! (-> *mod-trivia-questions-used* idx) #t)
-      idx)))
+      idx
+      )
+    )
+  )
 
-;; (0 +, 1 -, 2 *)
 (defun mod-math-quiz-compute-answer! ()
+  "(0 +, 1 -, 2 *)"
   (cond
     ((= (-> *MOD-quiz-bank* math-op) 0)
-     (set! (-> *MOD-quiz-bank* math-answer) (+ (-> *MOD-quiz-bank* math-val1) (-> *MOD-quiz-bank* math-val2))))
+      (set! (-> *MOD-quiz-bank* math-answer) (+ (-> *MOD-quiz-bank* math-val1) (-> *MOD-quiz-bank* math-val2)))
+      )
     ((= (-> *MOD-quiz-bank* math-op) 1)
-     (set! (-> *MOD-quiz-bank* math-answer) (- (-> *MOD-quiz-bank* math-val1) (-> *MOD-quiz-bank* math-val2))))
+      (set! (-> *MOD-quiz-bank* math-answer) (- (-> *MOD-quiz-bank* math-val1) (-> *MOD-quiz-bank* math-val2)))
+      )
     ((= (-> *MOD-quiz-bank* math-op) 2)
-     (set! (-> *MOD-quiz-bank* math-answer) (* (-> *MOD-quiz-bank* math-val1) (-> *MOD-quiz-bank* math-val2)))))
-  (none))
+      (set! (-> *MOD-quiz-bank* math-answer) (* (-> *MOD-quiz-bank* math-val1) (-> *MOD-quiz-bank* math-val2)))
+      )
+    )
+  (none)
+  )
 
 (defun mod-trivia-hiding-money-total? ()
-  (and (mod-rule-active? 'rule-trivia) (= (-> *MOD-quiz-bank* trivia-current-question) 47)))
+  (and (mod-rule-active? 'rule-trivia) 
+       (= (-> *MOD-quiz-bank* trivia-current-question) 47)
+       )
+  )
 
 (defun mod-orb-weight-multiplier ()
-  (let ((orbs (max 0.0 (min 200.0 (current-orb-count))))) (- 1.0 (* 0.3 (/ orbs 100.0)))))
+  (let ((orbs (max 0.0 (min 200.0 (current-orb-count)))))
+    (- 1.0 (* 0.3 (/ orbs 100.0)))
+    )
+  )
 
 (define-extern *indax-walk-mods* surface)
 (define-extern *indax-jump-mods* surface)
@@ -387,41 +416,61 @@
 
 (defun mod-rule-apply-low-res! ()
   (pc-set-game-resolution (max 60 (/ (-> *pc-settings* framebuffer-scissor-width) 10))
-                          (max 45 (/ (-> *pc-settings* framebuffer-scissor-height) 10)))
-  (none))
+                          (max 45 (/ (-> *pc-settings* framebuffer-scissor-height) 10))
+                          )
+  (none)
+  )
 
 (defun mod-rule-low-res-should-apply? ()
-  (and (mod-rule-active? 'complication-interference) *target* (>= (-> *target* fact eco-level) 1.0)))
+  (and (mod-rule-active? 'complication-interference)
+    *target*
+    (>= (-> *target* fact eco-level) 1.0)
+    )
+  )
 
 (defun mod-orb-weight-apply! ()
   (let ((orbs (current-orb-count)))
     (when (!= orbs (-> *MOD-orb-weight-bank* last-applied-orbs))
       (mod-refresh-movement-speeds! (mod-rule-active? 'complication-jak-be-nimble) (mod-orb-weight-multiplier))
-      (set! (-> *MOD-orb-weight-bank* last-applied-orbs) orbs)))
-  (none))
+      (set! (-> *MOD-orb-weight-bank* last-applied-orbs) orbs)
+      )
+    )
+  (none)
+  )
 
 (defun mod-orb-weight-reset! ()
   (mod-refresh-movement-speeds! (mod-rule-active? 'complication-jak-be-nimble) 1.0)
   (set! (-> *MOD-orb-weight-bank* last-applied-orbs) -1.0)
-  (none))
+  (none)
+  )
 
-;; Unhide every orb and restore its collision.
 ;; (defun mod-refresh-money-actors ((wake? symbol))
-;;   (iterate-process-tree *active-pool*
-;;                         (lambda ((p process))
-;;                           (when (type-type? (-> p type) money)
-;;                             (logclear! (-> (the-as money p) draw status) (draw-status hidden))
-;;                             (restore-collide-with-as (-> (the-as money p) root)))
-;;                           #t)
-;;                         *null-kernel-context*)
+;;   "Unhide every orb and restore its collision."
+;;   (iterate-process-tree
+;;     *active-pool*
+;;     (lambda ((p process))
+;;       (when (type-type? (-> p type) money)
+;;         (logclear! (-> (the-as money p) draw status) (draw-status hidden))
+;;         (restore-collide-with-as (-> (the-as money p) root))
+;;         )
+;;       #t
+;;       )
+;;     *null-kernel-context*
+;;     )
 ;;   (when wake?
-;;     (iterate-process-tree *active-pool*
-;;                           (lambda ((p process))
-;;                             (when (type-type? (-> p type) money)
-;;                               (logclear! (-> p mask) (process-mask actor-pause)))
-;;                             #t)
-;;                           *null-kernel-context*))
-;;   (none))
+;;     (iterate-process-tree
+;;       *active-pool*
+;;       (lambda ((p process))
+;;         (when (type-type? (-> p type) money)
+;;           (logclear! (-> p mask) (process-mask actor-pause))
+;;           )
+;;         #t
+;;         )
+;;       *null-kernel-context*
+;;       )
+;;     )
+;;   (none)
+;;   )
 
 ;; (defmacro orb-hunt-spot (x y z)
 ;;   `(begin
@@ -736,15 +785,18 @@
         (+! count 1)
         )
       )
-    count))
+    count
+    )
+  )
 
 (defun mod-enabled-condition-fraction ()
-  (/ (the float (mod-enabled-condition-count)) (the float *mod-rule-id-count*)))
+  (/ (the float (mod-enabled-condition-count)) (the float *mod-rule-id-count*))
+  )
 
 (defun mod-punishment-toggle-enabled-count ()
   (let ((count 0))
     (dotimes (i *mod-punishment-id-count*)
-      (let ((id (mod-punishment-id-from-index i))) 
+      (let ((id (mod-punishment-id-from-index i)))
         (when (punishment-toggle-enabled? id)
           (+! count 1)
           )
@@ -755,27 +807,28 @@
   )
 
 (defun mod-punishment-toggle-enabled-fraction ()
-  (/ (the float (mod-punishment-toggle-enabled-count)) (the float *mod-punishment-id-count*)))
+  (/ (the float (mod-punishment-toggle-enabled-count)) (the float *mod-punishment-id-count*))
+  )
 
 (define *mod-score-max-inc* 35780.0)
-
 (define *mod-score-time-scale* 5400.0)
-
 (define *mod-rule-follow-estimate* 40.0)
 
-;; Total seconds obtainable from every collectable at the current increment settings.
 (defun mod-collectable-inc-total ()
+  "Total seconds obtainable from every collectable at the current increment settings."
   (+ (* 101.0 (tier-3-increment-value)) 
      (* 2000.0 (tier-1-increment-value)) 
      (* 112.0 (tier-2-increment-value))
      )
   )
 
-;; Collectable total + countdown start time + estimated compliance bonus.
 (defun mod-inc-total ()
+  "Collectable total + countdown start time + estimated compliance bonus."
   (+ (mod-collectable-inc-total)
      (countdown-start-seconds-value)
-     (* *mod-rule-follow-estimate* (compliance-increment-value))))
+     (* *mod-rule-follow-estimate* (compliance-increment-value))
+     )
+  )
 
 ;; (defun mod-calc-run-score ()
 ;;   (let* ((inc-total (mod-inc-total))
@@ -808,44 +861,61 @@
 ;;     (let ((base-score (* max-score (+ (* time-weight time-factor) (* score-weight (- 1.0 inc-norm))))))
 ;;       (set! score
 ;;             (* completion-factor
-;;                (/ (/ (/ (/ (/ base-score effective-mult) effective-conditions-mult) effective-punishments-mult)
+;;                (/ (/ (/ (/ (/ base-score
+;;                               effective-mult)
+;;                            effective-conditions-mult)
+;;                         effective-punishments-mult)
 ;;                      effective-target-slots-mult)
-;;                   effective-delay-mult))))
+;;                   effective-delay-mult)
+;;                 )
+;;             )
+;;       )
 ;;     (format #t
-;;             "mod-score: inc-total ~f inc-norm ~f final-time-s ~f time-factor ~f completion ~f completion-factor ~f "
-;;             inc-total
-;;             inc-norm
-;;             final-time-seconds
-;;             time-factor
-;;             completion
-;;             completion-factor)
+;;       "mod-score: inc-total ~f inc-norm ~f final-time-s ~f time-factor ~f completion ~f completion-factor ~f "
+;;       inc-total
+;;       inc-norm
+;;       final-time-seconds
+;;       time-factor
+;;       completion
+;;       completion-factor
+;;       )
 ;;     (format #t
-;;             "eff-mult ~f eff-cond-mult ~f eff-punish-mult ~f eff-slots-mult ~f eff-delay-mult ~f score ~f~%"
-;;             effective-mult
-;;             effective-conditions-mult
-;;             effective-punishments-mult
-;;             effective-target-slots-mult
-;;             effective-delay-mult
-;;             score)
-;;     score))
+;;       "eff-mult ~f eff-cond-mult ~f eff-punish-mult ~f eff-slots-mult ~f eff-delay-mult ~f score ~f~%"
+;;       effective-mult
+;;       effective-conditions-mult
+;;       effective-punishments-mult
+;;       effective-target-slots-mult
+;;       effective-delay-mult
+;;       score
+;;       )
+;;     score
+;;     )
+;;   )
 
 (defun mod-game-beaten-resume-from-save ((value int))
   (set! (-> *MOD-rule-context-bank* game-beaten?) (not (= value 0)))
-  (none))
+  (none)
+  )
 
 (defun mod-game-beaten-save-value ()
-  (if (-> *MOD-rule-context-bank* game-beaten?) 1 0))
+  (if (-> *MOD-rule-context-bank* game-beaten?)
+    1
+    0
+    )
+  )
 
 (defun mod-game-beaten-set! ((val symbol))
   (set! (-> *MOD-rule-context-bank* game-beaten?) val)
-  (none))
+  (none)
+  )
 
-;; Called when the final light eco is picked up.
 (defun mod-finalize-run-stats! ()
+"  Called when the final light eco is picked up."
   (set! (-> *MOD-stats-bank* final-remaining-time) (-> *MOD-countdown-bank* remaining-time))
   (set! (-> *MOD-stats-bank* final-time) (-> *MOD-countdown-bank* countup-timer))
   ;; (set! (-> *MOD-stats-bank* final-score) (the int (mod-calc-run-score)))
-  (none))
+  (none)
+  )
 
 (defun mod-difficulty-display-name ()
   (let ((text (text-id null)))
@@ -870,46 +940,62 @@
 ;;   (set! (-> info time-remaining)
 ;;         (if (-> *MOD-rule-context-bank* game-beaten?)
 ;;           (-> *MOD-stats-bank* final-remaining-time)
-;;           (-> *MOD-countdown-bank* remaining-time)))
+;;           (-> *MOD-countdown-bank* remaining-time)
+;;           )
+;;         )
 ;;   (set! (-> info completion) (calculate-completion (the-as progress #f)))
 ;;   (set! (-> info rules-followed) (-> *MOD-stats-bank* rules-followed))
 ;;   (set! (-> info rules-broken) (-> *MOD-stats-bank* rules-broken))
-;;   (none))
+;;   (none)
+;;   )
 
 
-(def-save-field-pair mod-final-time-save-value 
-                     mod-final-time-resume-from-save 
-                     (-> *MOD-stats-bank* final-time))
+(def-save-field-pair
+  mod-final-time-save-value
+  mod-final-time-resume-from-save
+  (-> *MOD-stats-bank* final-time)
+  )
 
-(def-save-field-pair mod-final-remaining-time-save-value
-                     mod-final-remaining-time-resume-from-save
-                     (-> *MOD-stats-bank* final-remaining-time))
+(def-save-field-pair
+  mod-final-remaining-time-save-value
+  mod-final-remaining-time-resume-from-save
+  (-> *MOD-stats-bank* final-remaining-time)
+  )
 
-(def-save-field-pair mod-final-score-save-value 
-                     mod-final-score-resume-from-save 
-                     (-> *MOD-stats-bank* final-score))
+(def-save-field-pair
+  mod-final-score-save-value
+  mod-final-score-resume-from-save
+  (-> *MOD-stats-bank* final-score)
+  )
 
 ;; (defun mod-pass-reset! ()
 ;;   (set! (-> *MOD-pass-bank* passes) 0)
 ;;   (set! (-> *MOD-pass-bank* credits) 0)
-;;   (none))
+;;   (none)
+;;   )
 
 (defun mod-pass-add-credit! ()
   (when (< (-> *MOD-pass-bank* passes) (-> *MOD-tuning-bank* pass-max-carry))
     (+! (-> *MOD-pass-bank* credits) 1)
     (when (>= (-> *MOD-pass-bank* credits) (pass-credits-required-value))
       (+! (-> *MOD-pass-bank* passes) 1)
-      (-! (-> *MOD-pass-bank* credits) (pass-credits-required-value))))
-  (none))
+      (-! (-> *MOD-pass-bank* credits) (pass-credits-required-value))
+      )
+    )
+  (none)
+  )
 
 (defun mod-pass-state-save-value ()
-  (the int (logior (the uint (-> *MOD-pass-bank* passes)) (shl (the uint (-> *MOD-pass-bank* credits)) 8))))
+  (the int (logior (the uint (-> *MOD-pass-bank* passes)) (shl (the uint (-> *MOD-pass-bank* credits)) 8)))
+  )
 
 (defun mod-pass-state-resume-from-save ((val int))
   (let ((bits (the uint val)))
     (set! (-> *MOD-pass-bank* passes) (min (-> *MOD-tuning-bank* pass-max-carry) (the int (logand bits (the uint #xff)))))
-    (set! (-> *MOD-pass-bank* credits) (the int (logand (shr bits 8) (the uint #xff)))))
-  (none))
+    (set! (-> *MOD-pass-bank* credits) (the int (logand (shr bits 8) (the uint #xff))))
+    )
+  (none)
+  )
 
 (defun mod-stats-reset! ()
   (set! (-> *MOD-stats-bank* rules-rolled) 0)
@@ -924,90 +1010,50 @@
   (set! (-> *MOD-pass-bank* passes) 0)
   (set! (-> *MOD-pass-bank* credits) 0)
   ;; (mod-pass-reset!)
-  (none))
+  (none)
+  )
 
-(def-save-field-pair mod-stats-rules-rolled-save-value
-                     mod-stats-rules-rolled-resume-from-save
-                     (-> *MOD-stats-bank* rules-rolled))
+(def-save-field-pair
+  mod-stats-rules-rolled-save-value
+  mod-stats-rules-rolled-resume-from-save
+  (-> *MOD-stats-bank* rules-rolled)
+  )
 
-(def-save-field-pair mod-stats-rules-broken-save-value
-                     mod-stats-rules-broken-resume-from-save
-                     (-> *MOD-stats-bank* rules-broken))
+(def-save-field-pair
+  mod-stats-rules-broken-save-value
+  mod-stats-rules-broken-resume-from-save
+  (-> *MOD-stats-bank* rules-broken)
+  )
 
-(def-save-field-pair mod-stats-rules-followed-save-value
-                     mod-stats-rules-followed-resume-from-save
-                     (-> *MOD-stats-bank* rules-followed))
+(def-save-field-pair
+  mod-stats-rules-followed-save-value
+  mod-stats-rules-followed-resume-from-save
+  (-> *MOD-stats-bank* rules-followed)
+  )
 
-(def-save-field-pair mod-stats-complications-endured-save-value
-                     mod-stats-complications-endured-resume-from-save
-                     (-> *MOD-stats-bank* complications-endured))
+(def-save-field-pair
+  mod-stats-complications-endured-save-value
+  mod-stats-complications-endured-resume-from-save
+  (-> *MOD-stats-bank* complications-endured)
+  )
 
-(def-save-field-pair mod-stats-conditions-skipped-save-value
-                     mod-stats-conditions-skipped-resume-from-save
-                     (-> *MOD-stats-bank* conditions-skipped))
+(def-save-field-pair
+  mod-stats-conditions-skipped-save-value
+  mod-stats-conditions-skipped-resume-from-save
+  (-> *MOD-stats-bank* conditions-skipped)
+  )
 
-;; Seconds lost by the time loss punishment. Baseline scaled by how generous the increments are.
 (defun mod-countdown-punishment-seconds ()
+  "Seconds lost by the time loss punishment. 
+  Baseline scaled by how generous the increments are."
   (let* ((scaled (* (-> *MOD-tuning-bank* countdown-punishment-baseline-seconds)
                     (/ (mod-collectable-inc-total) (-> *MOD-tuning-bank* countdown-punishment-baseline-inc-total))))
-         (rounded (* (the int (/ (+ scaled 2.5) 5.0)) 5)))
-    (max 5 rounded)))
+         (rounded (* (the int (/ (+ scaled 2.5) 5.0)) 5))
+         )
+    (max 5 rounded)
+    )
+  )
 
 (defun mod-countdown-punishment-ticks ()
-  (the int (* (the float (mod-countdown-punishment-seconds)) (the float TICKS_PER_SECOND))))
-
-;; (defun mod-cell-blocked? ()
-;;   (the symbol
-;;        (or (mod-rule-active? 'complication-fuel-shortage)
-;;            (and (mod-target-on-mode? 'flut) (mod-rule-active? 'complication-wings-tied))
-;;            (and *target* (> (-> (the-as fact-info-target (-> *target* fact)) health) 1.0) (mod-rule-active? 'complication-critical)))))
-
-;; (defun mod-cell-price-task ()
-;;   (if (mod-rule-active? 'complication-half-price) (/ (-> *GAME-bank* money-task-inc) 2.0) (-> *GAME-bank* money-task-inc)))
-
-;; (defun mod-cell-price-oracle ()
-;;   (if (mod-rule-active? 'complication-half-price) (/ (-> *GAME-bank* money-oracle-inc) 2.0) (-> *GAME-bank* money-oracle-inc)))
-
-;; (defun mod-trade-hint-task ()
-;;   (if (mod-rule-active? 'complication-half-price) (text-id press-to-trade-money-cheap) (text-id press-to-trade-money)))
-
-;; (defun mod-trade-hint-oracle ()
-;;   (if (mod-rule-active? 'complication-half-price)
-;;     (text-id press-to-trade-money-oracle-cheap)
-;;     (text-id press-to-trade-money-oracle)))
-
-;; (defmacro def-current-level-wrapper (name for-level-fn)
-;;   `(defun ,name ()
-;;     (if (and *target* (-> *target* current-level))
-;;       (let ((lvl-idx (-> *level-task-data-remap* (+ (-> *target* current-level info index) -1)))) (,for-level-fn lvl-idx))
-;;       0)))
-
-;; (defun mod-collected-money-for-level ((lvl-idx int))
-;;   (-> *game-info* money-per-level lvl-idx))
-
-;; (defun mod-max-money-for-level ((lvl-idx int))
-;;   (-> *game-counts* data lvl-idx money-count))
-
-;; (defun mod-collected-buzzer-for-level ((lvl-idx int))
-;;   (buzzer-count *game-info*
-;;                 (-> *level-task-data* lvl-idx task-info (-> *level-task-data* lvl-idx buzzer-task-index) task-id)))
-
-;; (defun mod-collected-fuel-for-level ((lvl-idx int))
-;;   (let ((completed-task-count 0))
-;;     (dotimes (task-idx (-> *level-task-data* lvl-idx nb-of-tasks))
-;;       (if (= (get-task-status (-> *level-task-data* lvl-idx task-info task-idx task-id)) (task-status invalid))
-;;         (+! completed-task-count 1)))
-;;     completed-task-count))
-
-;; (defun mod-max-fuel-for-level ((lvl-idx int))
-;;   (-> *level-task-data* lvl-idx nb-of-tasks))
-
-;; (def-current-level-wrapper mod-collected-money-current-level mod-collected-money-for-level)
-
-;; (def-current-level-wrapper mod-max-money-current-level mod-max-money-for-level)
-
-;; (def-current-level-wrapper mod-collected-buzzer-current-level mod-collected-buzzer-for-level)
-
-;; (def-current-level-wrapper mod-collected-fuel-current-level mod-collected-fuel-for-level)
-
-;; (def-current-level-wrapper mod-max-fuel-current-level mod-max-fuel-for-level)
+  (the int (* (the float (mod-countdown-punishment-seconds)) (the float TICKS_PER_SECOND)))
+  )

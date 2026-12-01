@@ -279,13 +279,12 @@ This file is for the mod HUD draw functions
     )
   )
 
-;; Draw one slot's HUD block: name, description, punishment, progress, timer,
-;; pass hint, plus extras for some rules (distance, last kill, etc).
 (defun mod-rule-desc-essential? ((id symbol))
   (or (eq? id 'rule-qte) (eq? id 'complication-twisted)))
 
-
 (defun mod-rule-draw-slot ((slot int) (y int) (compact? symbol))
+  "Draw one slot's HUD block: name, description, punishment, progress, timer,
+  pass hint, plus extras for some rules (distance, last kill, etc)."
   (let* ((id (-> (-> *MOD-rule-slot-bank* active-slots) slot))
          (punishment (-> (-> *MOD-rule-slot-bank* slot-punishments) slot))
          (goal (-> (-> *MOD-rule-slot-bank* slot-goals) slot))
@@ -524,46 +523,47 @@ This file is for the mod HUD draw functions
 ;;         (+! row (mod-scale-px 18))
 ;;         )
 ;;       )
-      
 
-      ;; Draw rule countdown
-      (set! text-scale 0.4)
-      (set! text-box-height (mod-text-box-relative-height text-scale 1))
-      (mod-draw-text
-        (mod-format-time-frame time-left 1 'auto)
-        *mod-hud-x*
-        row
+    ;; Draw rule countdown
+    (set! text-scale 0.4)
+    (set! text-box-height (mod-text-box-relative-height text-scale 1))
+    (mod-draw-text
+      (mod-format-time-frame time-left 1 'auto)
+      *mod-hud-x*
+      row
+      *mod-hud-slot-width*
+      text-box-height
+      (font-color white)
+      (mod-hud-flags)
+      text-scale
+      )
+    (+! row (mod-scale-px text-box-height))
+    
+    ;; Draw press to pass text
+    (set! text-scale 0.3)
+    (when (> (-> *MOD-pass-bank* passes) 0)
+      (mod-draw-text 
+        (text-id->string (text-id mod-hud-press-to-pass))
+        80
+        (- row (mod-scale-px text-box-height))
         *mod-hud-slot-width*
         text-box-height
-        (font-color white)
+        (font-color menu-parent)
         (mod-hud-flags)
         text-scale
         )
-      (+! row (mod-scale-px text-box-height))
-      
-      ;; Draw press to pass text
-      (set! text-scale 0.3)
-      (when (> (-> *MOD-pass-bank* passes) 0)
-        (mod-draw-text 
-          (text-id->string (text-id mod-hud-press-to-pass))
-          80
-          (- row (mod-scale-px text-box-height))
-          *mod-hud-slot-width*
-          text-box-height
-          (font-color menu-parent)
-          (mod-hud-flags)
-          text-scale
-          )
-        )
       )
-    (none)
     )
+  (none)
+  )
 
 ;; (defun mod-rule-measure-slot ((slot int) (compact? symbol))
 ;;   (set! *mod-hud-dry-run* #t)
 ;;   (let ((end (mod-rule-draw-slot buf slot 0 compact?))) 
-;;     (set! *mod-hud-dry-run* #f) end)
+;;     (set! *mod-hud-dry-run* #f) 
+;;     end
 ;;     )
+;;   )
 
 
 (defun mod-rule-hud-band-count ()
@@ -577,20 +577,25 @@ This file is for the mod HUD draw functions
     )
   )
 
-;; ;; Minimum height of an empty slot.
 ;; (defun mod-rule-hud-empty-height ()
-;;   (mod-scale-px 28))
+;;   "Minimum height of an empty slot."
+;;   (mod-scale-px 28)
+;;   )
 
 ;; (defun mod-rule-hud-compact? ((buf dma-buffer) (band-count int))
 ;;   (let ((total *mod-hud-top*))
 ;;     (dotimes (slot band-count)
 ;;       (when (-> (-> *MOD-rule-slot-bank* active-slots) slot)
-;;         (set! (-> *mod-hud-full-heights* slot) (mod-rule-measure-slot buf slot #f)))
+;;         (set! (-> *mod-hud-full-heights* slot) (mod-rule-measure-slot buf slot #f))
+;;         )
 ;;       (when (> slot 0)
-;;         (+! total (mod-scale-px *mod-hud-slot-gap*)))
-;;       (+! total (max (mod-rule-hud-empty-height) (-> *mod-hud-full-heights* slot))))
-;;     (> total *mod-hud-bottom*))
+;;         (+! total (mod-scale-px *mod-hud-slot-gap*))
+;;         )
+;;       (+! total (max (mod-rule-hud-empty-height) (-> *mod-hud-full-heights* slot)))
+;;       )
+;;     (> total *mod-hud-bottom*)
 ;;     )
+;;   )
 
 (defun mod-rule-draw-separator ((y int))
   (mod-draw-text
@@ -647,8 +652,8 @@ This file is for the mod HUD draw functions
     )
   (none))
 
-;; Last outcome, then the countdown to its next roll.
 (defun mod-rule-draw-empty-slot ((slot int) (y int))
+  "Last outcome, then the countdown to its next roll."
   (let* ((outcome (-> (-> *MOD-rule-slot-bank* slot-outcomes) slot))
         (msg 
           (case outcome
@@ -722,8 +727,8 @@ This file is for the mod HUD draw functions
 
 
 
-;; Draw the whole HUD.
 (defun mod-run-hud-draw ()
+  "Draw the whole HUD."
   (cond
     ((-> *MOD-countdown-bank* active?)
       ;; Background box
@@ -823,7 +828,9 @@ This file is for the mod HUD draw functions
           )
         )
       )
-    (else (none))
+    (else
+      (none)
+      )
     )
   (none)
   )
@@ -833,15 +840,36 @@ This file is for the mod HUD draw functions
   (with-dma-buffer-add-bucket ((buf (-> *display* frames (-> *display* on-screen) global-buf)) (bucket-id debug-no-zbuf2))
     (let ((title-row 30)
           (title-x 10))
-      (draw-string-xy-scaled "A COMPLICATED MOD" buf title-x title-row (font-color green) (mod-hud-flags) 0.8)
+      (draw-string-xy-scaled
+        "A COMPLICATED MOD"
+        buf
+        title-x
+        title-row
+        (font-color green)
+        (mod-hud-flags)
+        0.8
+        )
       (+! title-row (mod-scale-px 15))
-      (draw-string-xy-scaled "A COMPLICATED MOD WITH RULES."
-                             buf
-                             title-x
-                             title-row
-                             (font-color white)
-                             (mod-hud-flags)
-                             0.4)
+
+      (draw-string-xy-scaled
+        "A COMPLICATED MOD WITH RULES."
+        buf
+        title-x
+        title-row
+        (font-color white)
+        (mod-hud-flags)
+        0.4)
       (+! title-row (mod-scale-px 10))
-      (draw-string-xy-scaled "" buf title-x title-row (font-color yellow) (mod-hud-flags) 1.0)))
-  (none))
+
+      (draw-string-xy-scaled ""
+        buf
+        title-x
+        title-row
+        (font-color yellow)
+        (mod-hud-flags)
+        1.0
+        )
+      )
+    )
+  (none)
+  )

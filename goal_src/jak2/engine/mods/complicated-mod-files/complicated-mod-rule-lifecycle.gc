@@ -6,38 +6,60 @@
 ;; dgos: TODO
 
 
-;; Mark a slot as pending a new roll. A pending roll is only scheduled when something can roll.
 (defun mod-rule-schedule-slot ((slot int) (id symbol) (apply-buffer symbol))
+  "Mark a slot as pending a new roll. 
+  A pending roll is only scheduled when something can roll."
   (when (and (> (mod-rule-target-slot-count) 0)
              (>= slot 0)
              (< slot *mod-rule-slot-count*)
              id
-             (or (not (eq? id 'mod-rule-pending-roll)) (mod-rule-roll-possible?)))
+             (or (not (eq? id 'mod-rule-pending-roll)) (mod-rule-roll-possible?))
+             )
     (set! (-> (-> *MOD-rule-slot-bank* pending-slots) slot) id)
     (set! (-> (-> *MOD-rule-slot-bank* roll-ready-times) slot)
-          (+ (current-time) (if apply-buffer (the time-frame (* (the float TICKS_PER_SECOND) (new-condition-delay-seconds))) 0))))
-  (none))
+          (+ (current-time) 
+             (if apply-buffer 
+               (the time-frame (* (the float TICKS_PER_SECOND) (new-condition-delay-seconds))) 
+               0
+               )
+             )
+          )
+    )
+  (none)
+  )
 
-;; Schedule rolls into free slots until the target count is reached.
 (defun mod-rule-fill-to-target! ()
+  "Schedule rolls into free slots until the target count is reached."
   (dotimes (i *mod-rule-slot-count*)
     (let ((free (mod-rule-first-free-slot)))
-      (when (and (>= free 0) (< (mod-rule-active-slot-count) (mod-rule-target-slot-count)))
-        (mod-rule-schedule-slot free 'mod-rule-pending-roll #t))))
-  (none))
+      (when (and (>= free 0) 
+                 (< (mod-rule-active-slot-count) (mod-rule-target-slot-count))
+                 )
+        (mod-rule-schedule-slot free 'mod-rule-pending-roll #t)
+        )
+      )
+    )
+  (none)
+  )
 
-;; ID of the first active slot.
 (defun mod-rule-current-active-id ()
+  "ID of the first active slot."
   (let ((slot 0)
         (found #f)
-        (result #f))
+        (result #f)
+        )
     (while (and (< slot *mod-rule-slot-count*) (not found))
       (let ((candidate (-> (-> *MOD-rule-slot-bank* active-slots) slot)))
         (when candidate
           (set! result candidate)
-          (set! found #t)))
-      (+! slot 1))
-    result))
+          (set! found #t)
+          )
+        )
+      (+! slot 1)
+      )
+    result
+    )
+  )
 
 (defun mod-rule-invis-effect ()
   (spawn-part-group-by-name (target-pos 0) group-dark-eco-pool-nasty)
@@ -78,12 +100,13 @@
 ;; complication-lights-out
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-;; One backup per regular level slot.
 (deftype mod-mood-backups (structure)
+  "One backup per regular level slot."
   ((context       mood-context LEVEL_MAX :inline)
    (func          (function mood-context float int none) LEVEL_MAX)
    (level-name    symbol LEVEL_MAX)
-   (saved?        symbol LEVEL_MAX))
+   (saved?        symbol LEVEL_MAX)
+   )
   )
 
 (define *MOD-mood-backups*
@@ -165,9 +188,18 @@
   (let ((result #f))
     (dotimes (i (-> *level* length))
       (let ((lev (-> *level* level i)))
-        (when (and (= (-> lev name) level-name) (or (= (-> lev status) 'active) (= (-> lev status) 'loaded)))
-          (set! result #t))))
-    result))
+        (when (and (= (-> lev name) level-name) 
+                   (or (= (-> lev status) 'active) 
+                       (= (-> lev status) 'loaded)
+                       )
+                   )
+          (set! result #t)
+          )
+        )
+      )
+    result
+    )
+  )
 
 (defmacro mod-set-platform-gravity! (level-name constants factor)
   `(when (and (mod-level-loaded? ,level-name) ,constants (nonzero? ,constants))
@@ -244,8 +276,8 @@
   )
 
 
-;; Apply or re-apply the one-time effect of a condition.
 (defun mod-rule-reapply-slot-visual-effect ((id symbol))
+  "Apply or re-apply the one-time effect of a condition."
   (case id
     (('complication-mirror) 
       (logior! (-> *game-info* secrets) (game-secrets hflip-screen))
@@ -275,14 +307,16 @@
       (mod-set-jump-heights 2.0)
       )
     (('complication-jak-be-nimble)
-      (mod-refresh-movement-speeds! #t (if (mod-rule-active? 'complication-cumbersome) (mod-orb-weight-multiplier) 1.0))
+      (mod-refresh-movement-speeds! #t
+        (if (mod-rule-active? 'complication-cumbersome) 
+          (mod-orb-weight-multiplier) 
+          1.0
+          )
+        )
       (set! (-> *high-jump-mods* target-speed) 77777.0)
       (set! (-> *smack-jump-mods* target-speed) 77777.0)
       (set! (-> *flop-mods* target-speed) 77777.0)
       (set! (-> *stone-surface* target-speed) 1.25)
-      )
-    (('complication-joyride) 
-      (send-event *target* 'change-mode 'flut #f)
       )
     (('complication-shifty)
       (set! (-> *MOD-rule-context-bank* shifty-next-time) (+ (current-time) (seconds (mod-rand-int-range 1 9))))
@@ -314,74 +348,12 @@
     (('rule-board-speed)
       (mod-set-board-max-speed! 2.0)
       )
-    (else (none))
+    (else
+      (none)
+      )
     )
-  (none))
-
-(define *mod-rule-rgyb-handles* (new 'global 'boxed-array handle 128))
-
-(define *mod-rule-rgyb-count* 0)
-
-;; (defun mod-rgyb-opposite-eco ((typ pickup-type))
-;;   (case typ
-;;     (((pickup-type eco-blue)) (pickup-type eco-yellow))
-;;     (((pickup-type eco-yellow)) (pickup-type eco-blue))
-;;     (else typ)))
-
-;; ;; RGYB: rebuild one eco pickup so it matches the current swap state.
-;; (defun mod-rule-rgyb-refresh-one ((p eco-collectable))
-;;   (let* ((ent (-> p entity))
-;;          (cluster? (and ent (nonzero? ent) (= (-> ent extra process) p)))
-;;          (state-name (-> p state name))
-;;          (collected? (or (= state-name 'die) (= state-name 'pickup)))
-;;          (skip? (if cluster? (logtest? (-> ent extra perm status) (entity-perm-status dead)) collected?)))
-;;     (when (not skip?)
-;;       (if (nonzero? (-> p part)) (kill-and-free-particles (-> p part)))
-;;       (if (nonzero? (-> p sound)) (stop! (-> p sound)))
-;;       (cond
-;;         (cluster?
-;;          ;; entity-placed: rebirth from the entity so init-from-entity! re-derives the original type
-;;          (deactivate p)
-;;          (set! (-> ent extra process) (the-as process #f))
-;;          (entity-birth-no-kill ent)
-;;          ;; keep already-collected clusters collected
-;;          (if (and collected? (-> ent extra process)) (send-event (-> ent extra process) 'die)))
-;;         (else
-;;          ;; drop: no entity, so spawn a replacement of the right type and copy its state over
-;;          (let* ((cur (-> p fact pickup-type))
-;;                 (want (if (mod-rule-active? 'complication-rgyb) cur (mod-rgyb-opposite-eco cur)))
-;;                 (new-ptr (birth-pickup-at-point (-> p root trans) want 1.0 #f *active-pool* (the-as fact-info #f))))
-;;            (when new-ptr
-;;              (let ((np (the-as eco-collectable (ppointer->process new-ptr))))
-;;                (set! (-> np flags) (-> p flags))
-;;                (set! (-> np base quad) (-> p base quad))
-;;                (set! (-> np root transv quad) (-> p root transv quad))
-;;                (set! (-> np birth-time) (-> p birth-time))
-;;                (set! (-> np fadeout-timeout) (-> p fadeout-timeout))
-;;                (set! (-> np fact options) (-> p fact options))
-;;                (deactivate p))))))))
-;;   (none))
-
-;; ;; RGYB: collect handles of all blue/yellow eco processes then refresh each.
-;; (defun mod-rule-rgyb-refresh-eco-clusters ()
-;;   (process-spawn-function process
-;;     (lambda ()
-;;       (suspend)
-;;       (suspend)
-;;       ;; refreshing spawns/kills eco processes, so never do it mid-iteration
-;;       (set! *mod-rule-rgyb-count* 0)
-;;       (iterate-process-tree *active-pool*
-;;                             (lambda ((p process))
-;;                               (when (and (or (type-type? (-> p type) eco-blue) (type-type? (-> p type) eco-yellow)) (< *mod-rule-rgyb-count* 128))
-;;                                 (set! (-> *mod-rule-rgyb-handles* *mod-rule-rgyb-count*) (process->handle p))
-;;                                 (+! *mod-rule-rgyb-count* 1))
-;;                               #f)
-;;                             *null-kernel-context*)
-;;       (dotimes (i *mod-rule-rgyb-count*)
-;;         (let ((p (the-as eco-collectable (handle->process (-> *mod-rule-rgyb-handles* i)))))
-;;           (when p
-;;             (mod-rule-rgyb-refresh-one p))))))
-;;   (none))
+  (none)
+  )
 
 ;; (defun mod-rule-start-palate-change-grace! ()
 ;;   (when (and *target* (= (send-event *target* 'query 'mode) 'target-fishing))
@@ -391,37 +363,34 @@
 ;; (defun mod-rule-palate-change-grace-active? ()
 ;;   (> (-> *MOD-rule-context-bank* palate-change-grace-until) (current-time)))
 
-;; Per-condition setup when it activates.
 (defun mod-rule-on-activate ((id symbol))
+  "Per-condition setup when it activates."
   (case id
-    (('rule-qte) 
+    (('rule-qte)
       (set! (-> *MOD-rule-context-bank* qte-target-button) (mod-rand-int-range 0 4))
       )
-    (('complication-palate-change) 
+    (('complication-palate-change)
       ;; (mod-rule-start-palate-change-grace!)
       )
     (('complication-twisted)
       (set! (-> *MOD-rule-context-bank* twist-pending-count) (+ (-> *MOD-stats-bank* rules-rolled) (mod-rand-int-range 2 4)))
       )
-    (('rule-hitlist) 
+    (('rule-hitlist)
       (dotimes (slot 3) (set! (-> *mod-unique-enemy-killed-types* slot) #f))
       )
-    (('rule-double-kill) 
+    (('rule-double-kill)
       (set! (-> *MOD-rule-context-bank* last-kill-time) 0)
       )
-    (('rule-distancing) 
+    (('rule-distancing)
       ;; (set! *closest-buzzer-dist* 1000000000.0)
       )
-    (('complication-rgyb) 
-      ;; (mod-rule-rgyb-refresh-eco-clusters)
-      )
-    (('rule-hang-time) 
+    (('rule-hang-time)
       (set! (-> *MOD-rule-context-bank* hang-time-air-start) (current-time))
       )
-    (('complication-get-a-grip) 
+    (('complication-get-a-grip)
       (set! (-> *MOD-rule-context-bank* get-a-grip-last-grab) (current-time))
       )
-    (('complication-bus-driver) 
+    (('complication-bus-driver)
       (set! (-> *MOD-rule-context-bank* bus-driver-activate-time) (current-time))
       )
     (('complication-vibe-check)
@@ -455,8 +424,8 @@
                           ((0) (pickup-type eco-red))
                           ((1) (pickup-type eco-blue))
                           ((2) (pickup-type eco-yellow))
-                          (else (pickup-type eco-green))))
-                          )
+                          (else (pickup-type eco-green))
+                          )))
         (when *target*
           (if (= eco-type (pickup-type eco-blue))
             (begin
@@ -466,7 +435,9 @@
                 )
               (send-event *target* 'boost (-> *FACT-bank* eco-single-inc))
               )
-            (send-event *target* 'get-pickup eco-type (-> *FACT-bank* eco-full-inc))))
+            (send-event *target* 'get-pickup eco-type (-> *FACT-bank* eco-full-inc))
+            )
+          )
         )
       )
     (('rule-trivia)
@@ -477,7 +448,8 @@
     (('rule-math-quiz)
       (set! (-> *MOD-quiz-bank* math-op) (mod-rand-int-range 0 3))
       (let ((min-val (if (= (-> *MOD-quiz-bank* math-op) 2) 2 10))
-            (max-val (if (= (-> *MOD-quiz-bank* math-op) 2) 13 61)))
+            (max-val (if (= (-> *MOD-quiz-bank* math-op) 2) 13 61))
+            )
         (set! (-> *MOD-quiz-bank* math-val1) (mod-rand-int-range min-val max-val))
         (set! (-> *MOD-quiz-bank* math-val2) (mod-rand-int-range min-val max-val))
         )
@@ -492,13 +464,16 @@
     (('complication-most-wanted)
       (play-vag-sound "ds408")
       )
-    (else (none))
+    (else
+      (none)
+      )
     )
   (mod-rule-reapply-slot-visual-effect id)
-  (none))
+  (none)
+  )
 
-;; Deactivate a slot and undo the condition's effects.
 (defun mod-rule-deactivate-slot ((slot int))
+  "Deactivate a slot and undo the condition's effects."
   (when (and (>= slot 0) (< slot *mod-rule-slot-count*))
     (when (= slot (-> *MOD-rule-context-bank* twist-marked-slot))
       (set! (-> *MOD-rule-context-bank* twist-marked-slot) -1)
@@ -518,23 +493,20 @@
           ;; ((eq? id 'complication-hidden-treasure) 
           ;;   (mod-refresh-money-actors #t)
           ;;   )
-          (('complication-mirror) 
+          (('complication-mirror)
             (logclear! (-> *game-info* secrets) (game-secrets hflip-screen))
             )
-          (('complication-cumbersome) 
+          (('complication-cumbersome)
             (mod-orb-weight-reset!)
             )
-          (('complication-drought) 
+          (('complication-drought)
             ;; (mod-rule-set-drought-platform-gravity! #f)
             )
-          (('complication-bad-ping) 
+          (('complication-bad-ping)
             ;; (input-delay-enable! #f 0.0)
             )
           (('complication-lights-out)
             (mod-lights-out! #f)
-            )
-          (('complication-rgyb) 
-            ;; (mod-rule-rgyb-refresh-eco-clusters)
             )
           (('complication-glare)
             (when *target*
@@ -542,22 +514,19 @@
               (set! (-> *MOD-rule-context-bank* mean-look-clear-time) 0)
               )
             )
-          (('complication-joyride) 
-            (when (and 
-                *target*
-                (mod-target-on-mode? 'flut)
-                )
-              (send-event *target* 'end-mode)
-              )
-            )
-          (('complication-invisible-man) 
+          (('complication-invisible-man)
             (mod-target-mesh-invis-set! #f)
             )
           (('complication-jak-rabbit)
             (mod-set-jump-heights 1.0)
             )
           (('complication-jak-be-nimble)
-            (mod-refresh-movement-speeds! #f (if (mod-rule-active? 'complication-cumbersome) (mod-orb-weight-multiplier) 1.0))
+            (mod-refresh-movement-speeds! #f
+              (if (mod-rule-active? 'complication-cumbersome)
+                (mod-orb-weight-multiplier)
+                1.0
+                )
+              )
             (set! (-> *high-jump-mods* target-speed) 26624.0)
             (set! (-> *smack-jump-mods* target-speed) 16384.0)
             (set! (-> *flop-mods* target-speed) 40960.0)
@@ -603,10 +572,11 @@
       )
     (mod-rule-clear-slot slot)
     )
-  (none))
+  (none)
+  )
 
-;; Activate a condition in a slot. Useful!
 (defun mod-rule-activate-slot ((slot int) (id symbol))
+  "Activate a condition in a slot. Useful!"
   (when (and (>= slot 0) (< slot *mod-rule-slot-count*) id)
     (mod-rule-deactivate-slot slot)
     (set! (-> (-> *MOD-rule-slot-bank* active-slots) slot) id)
@@ -636,32 +606,43 @@
         )
       (set! (-> (-> *MOD-rule-slot-bank* slot-punishments) slot) #f)
       )
-    (set! (-> (-> *MOD-rule-slot-bank* slot-end-times) slot) (+ (current-time) (mod-apply-time-limit-multiplier (mod-rule-duration id))))
-    (set! (-> (-> *MOD-rule-slot-bank* slot-grace-periods) slot) (+ (current-time) (mod-rule-grace-period id)))
+    (set! (-> (-> *MOD-rule-slot-bank* slot-end-times) slot) 
+          (+ (current-time) (mod-apply-time-limit-multiplier (mod-rule-duration id)))
+          )
+    (set! (-> (-> *MOD-rule-slot-bank* slot-grace-periods) slot) 
+          (+ (current-time) (mod-rule-grace-period id))
+          )
     (mod-rule-on-activate id)
     )
-  (none))
+  (none)
+  )
   
-;; Clear the ring buffer of enemy hits made by the player.
 (defun mod-clear-player-hit-cache ()
+  "Clear the ring buffer of enemy hits made by the player."
   (dotimes (idx 64)
     (set! (-> *MOD-hit-bank* player-hit-handles idx) (the-as handle #f))
-    (set! (-> *MOD-hit-bank* player-hit-modes idx) #f))
+    (set! (-> *MOD-hit-bank* player-hit-modes idx) #f)
+    )
   (set! (-> *MOD-hit-bank* player-hit-write-idx) 0)
-  (none))
+  (none)
+  )
 
 (defun mod-rule-clear-recent-rolls ()
   (dotimes (slot 8)
-    (set! (-> *mod-rule-recent-rolls* slot) #f))
-  (none))
+    (set! (-> *mod-rule-recent-rolls* slot) #f)
+    )
+  (none)
+  )
 
-;; Reset active rules and punishments. Keeps stats and countdown.
 (defun mod-rules-reset-core ()
+"  Reset active rules and punishments. Keeps stats and countdown."
   (dotimes (slot *mod-rule-slot-count*)
-    (mod-rule-deactivate-slot slot))
+    (mod-rule-deactivate-slot slot)
+    )
   (mod-clear-all-timed-punishments)
   (dotimes (slot 3)
-    (set! (-> *mod-unique-enemy-killed-types* slot) #f))
+    (set! (-> *mod-unique-enemy-killed-types* slot) #f)
+    )
   (mod-clear-player-hit-cache)
   (mod-rule-clear-recent-rolls)
   (mod-trivia-clear-used)
@@ -683,23 +664,28 @@
     (set! (-> (-> *MOD-rule-slot-bank* saved-remaining-times) slot) -1)
     (set! (-> (-> *MOD-rule-slot-bank* saved-punishments) slot) #f)
     (set! (-> (-> *MOD-rule-slot-bank* saved-pending) slot) #f)
-    (set! (-> (-> *MOD-rule-slot-bank* saved-roll-tenths) slot) -1))
+    (set! (-> (-> *MOD-rule-slot-bank* saved-roll-tenths) slot) -1)
+    )
   (dotimes (slot *mod-timed-punishment-slot-count*)
     (set! (-> (-> *MOD-punishment-bank* timed-saved-ids) slot) #f)
-    (set! (-> (-> *MOD-punishment-bank* timed-saved-tenths) slot) -1))
-  (none))
+    (set! (-> (-> *MOD-punishment-bank* timed-saved-tenths) slot) -1)
+    )
+  (none)
+  )
 
-;; Reset rules and stats. Keeps countdown.
 (defun mod-rules-reset ()
+  "Reset rules and stats. Keeps countdown."
   (mod-rules-reset-core)
   (mod-stats-reset!)
-  (none))
+  (none)
+  )
 
-;; Stop the countdown process and clear rules after the game is beaten.
 (defun mod-run-freeze-for-game-beaten ()
+  "Stop the countdown process and clear rules after the game is beaten."
   (kill-by-name "global-countdown" *active-pool*)
   (kill-by-name "mod-rule-manager" *active-pool*)
   (mod-rules-reset-core)
   (set! (-> *MOD-countdown-bank* active?) #f)
   (set! (-> *MOD-countdown-bank* lost?) #f)
-  (none))
+  (none)
+  )

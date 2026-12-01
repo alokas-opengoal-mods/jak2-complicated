@@ -117,7 +117,8 @@
 
 (defun mod-rule-active-slot-count ()
   (let ((slot 0)
-        (count 0))
+        (count 0)
+        )
     (while (< slot *mod-rule-slot-count*)
       (when (or (-> (-> *MOD-rule-slot-bank* active-slots) slot) 
                 (-> (-> *MOD-rule-slot-bank* pending-slots) slot)
@@ -132,7 +133,8 @@
 
 (defun mod-rule-any-rule-active? ()
   (let ((slot 0)
-        (found #f))
+        (found #f)
+        )
     (while (and (< slot *mod-rule-slot-count*) (not found))
       (let ((id (-> (-> *MOD-rule-slot-bank* active-slots) slot)))
         (when (and id (eq? (mod-rule-type id) 'rule))
@@ -147,7 +149,8 @@
 
 (defun mod-rule-first-free-slot ()
   (let ((slot 0)
-        (result -1))
+        (result -1)
+        )
     (while (and (< slot *mod-rule-slot-count*) (< result 0))
       (when (and (not (-> (-> *MOD-rule-slot-bank* active-slots) slot)) 
                  (not (-> (-> *MOD-rule-slot-bank* pending-slots) slot))
@@ -162,7 +165,8 @@
 
 (defun mod-rule-first-occupied-slot ()
   (let ((slot 0)
-        (result -1))
+        (result -1)
+        )
     (while (and (< slot *mod-rule-slot-count*) (< result 0))
       (when (or (-> (-> *MOD-rule-slot-bank* active-slots) slot) 
                 (-> (-> *MOD-rule-slot-bank* pending-slots) slot)
@@ -192,7 +196,8 @@
 ;; Remember the last outcome shown in a slot's band.
 (defun mod-rule-set-slot-outcome! ((slot int) (outcome symbol))
   (when (and (>= slot 0) 
-             (< slot *mod-rule-slot-count*))
+             (< slot *mod-rule-slot-count*)
+             )
     (set! (-> (-> *MOD-rule-slot-bank* slot-outcomes) slot) outcome)
     )
   (none)
@@ -718,8 +723,9 @@
     )
   )
 
-;; True if the twist state forbids rolling this id (rules while a twist is pending/marked, twist while one is already in progress).
 (defun mod-rule-twist-blocks? ((id symbol))
+  "True if the twist state forbids rolling this id
+  (rules while a twist is pending/marked, twist while one is already in progress)."
   (cond
     ((eq? (mod-rule-type id) 'rule)
       (or (>= (-> *MOD-rule-context-bank* twist-marked-slot) 0) 
@@ -755,8 +761,8 @@
   )
 
 
-;; Roll conditions for each rule
 (defun mod-rule-can-roll? ((id symbol))
+  "Roll conditions for each rule"
   (let ((is-pilot? (or (mod-target-on-mode? 'pilot)
                        (mod-target-on-mode? 'racer)))
         (is-mech? (mod-target-on-mode? 'mech))
@@ -1164,8 +1170,8 @@
   )
 
 
-;; Roll weight for a condition.
 (defun mod-rule-roll-priority ((id symbol))
+  "Roll weight for a condition."
   (cond
     ;; if these, don't roll
     ((or (not (mod-condition-enabled? id))
