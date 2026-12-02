@@ -1005,6 +1005,8 @@
   (rule-gunless-desc #x503d)
   (rule-board-speed-name #x503e)
   (rule-board-speed-desc #x503f)
+  (rule-no-turbo-name #x5040)
+  (rule-no-turbo-desc #x5041)
 
   ;; Complications
   (complication-brittle-bones-name #x6000)
@@ -1073,6 +1075,8 @@
   (complication-flip-swap-desc #x6043)
   (complication-jump-heights-name #x6044)
   (complication-jump-heights-desc #x6045)
+  (complication-collectanone-name #x6046)
+  (complication-collectanone-desc #x6047)
 
   ;; Punishments
   (punishment-countdown-name #x7000)

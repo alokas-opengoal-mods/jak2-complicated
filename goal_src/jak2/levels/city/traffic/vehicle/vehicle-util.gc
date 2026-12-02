@@ -1084,15 +1084,18 @@
 ;;   (none)
 ;;   )
 
+;; Mod change
 (defmethod switch-zone-high! ((this vehicle))
   (when (and 
-      ;; (logtest? (-> this info flags) 64) ;; Mod change: related to complication-traffic-jam
+      (or (logtest? (-> this info flags) 64)
+          (not (logtest? (-> this flags) (rigid-body-object-flag player-driving)))
+          )
       (< (-> this flight-level-index) 1)
       )
     1
     (cond
       ((< (+ 8192.0 (-> this rbody state position y)) (-> this flight-level))
-       (when (logtest? (-> this flags) (rigid-body-object-flag player-driving)) ;; Mod change
+       (when (logtest? (-> this flags) (rigid-body-object-flag player-driving))
          (sound-play "bike-up")
          )
        (prepare-zone-transition this 1)
@@ -1106,12 +1109,15 @@
   (none)
   )
 
+;; Mod change
 (defmethod switch-zone-low! ((this vehicle))
   (when (and 
-      ;; (logtest? (-> this info flags) 64) ;; Mod change: related to complication-traffic-jam
+      (or (logtest? (-> this info flags) 64)
+          (not (logtest? (-> this flags) (rigid-body-object-flag player-driving)))
+          )
       (> (-> this flight-level-index) 0)
       )
-    (when (logtest? (-> this flags) (rigid-body-object-flag player-driving)) ;; Mod change
+    (when (logtest? (-> this flags) (rigid-body-object-flag player-driving))
       (sound-play "bike-down")
       )
     (prepare-zone-transition this 0)

@@ -441,6 +441,7 @@
      (runs-on-gem-pickup) 
      )
     )
+  (mod-rule-trigger-collectanone) ;; Mod change
   (let ((s4-9 (handle->process arg0)))
     (if (nonzero? (-> this collect-effect))
         (part-tracker-spawn

@@ -1321,6 +1321,13 @@
   (none)
   )
 
+(defun mod-rule-trigger-collectanone ()
+  (when (mod-rule-active? 'complication-collectanone)
+    (mod-kill-target! 'melt)
+    )
+  (none)
+  )
+
 
 (defun mod-rule-trigger-brittle-bones ()
   (when (mod-rule-active? 'complication-brittle-bones)
@@ -1368,21 +1375,6 @@
 (defun mod-rule-trigger-get-a-grip ()
   (when (mod-rule-active? 'complication-get-a-grip)
     (set-time! (-> *MOD-rule-context-bank* get-a-grip-last-grab))
-    )
-  (none)
-  )
-
-(defun mod-kill-target! ((kill-mode symbol))
-  (if (and *target* 
-           (or (= (-> *target* state name) 'target-tube) 
-               (= (-> *target* state name) 'target-tube-jump)
-               )
-           )
-    (begin
-      (set! (-> (the-as fact-info-target (-> *target* fact)) health) 0.0)
-      (send-event *target* 'attack #t (new 'static 'attack-info))
-      )
-    (send-event *target* 'attack-invinc #f (static-attack-info ((mode kill-mode))))
     )
   (none)
   )

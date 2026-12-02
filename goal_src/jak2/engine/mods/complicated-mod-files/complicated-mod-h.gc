@@ -144,6 +144,8 @@ Process of adding a new condition:
     'complication-closeup
     'complication-flip-swap
     'complication-jump-heights
+    'complication-collectanone
+    'rule-no-turbo
     )
   )
 
@@ -839,6 +841,26 @@ Process of adding a new condition:
       :rule-type 'complication
       :duration (seconds 45)
       :roll-weight 25
+      :progress? #f
+      )
+    ;; complication-collectanone
+    (new 'static 'mod-rule
+      :name-text (text-id complication-collectanone-name)
+      :desc-text (text-id complication-collectanone-desc)
+      :rule-id 'complication-collectanone
+      :rule-type 'complication
+      :duration (seconds 45)
+      :roll-weight 20
+      :progress? #f
+      )
+    ;; rule-no-turbo
+    (new 'static 'mod-rule
+      :name-text (text-id rule-no-turbo-name)
+      :desc-text (text-id rule-no-turbo-desc)
+      :rule-id 'rule-no-turbo
+      :rule-type 'rule
+      :duration (seconds 45)
+      :roll-weight 60
       :progress? #f
       )
     )

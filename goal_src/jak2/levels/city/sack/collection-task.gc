@@ -112,6 +112,7 @@
           (when (>= (square (+ 12288.0 (-> vec w))) dist-from-target)
             (sound-play "skill-pickup")
             (+! (-> *game-info* counter) -1.0)
+            (mod-rule-trigger-collectanone) ;; Mod change
             (go-virtual die)
             )
           )

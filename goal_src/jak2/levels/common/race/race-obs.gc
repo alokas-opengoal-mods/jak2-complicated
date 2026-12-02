@@ -628,6 +628,11 @@
       (('touched)
        (when (-> self available)
          (when (send-event proc 'turbo-pickup)
+           ;; Mod change
+           (when (logtest? (-> (the vehicle proc) flags) (rigid-body-object-flag player-driving))
+             (mod-rule-trigger-collectanone)
+             (mod-rule-fail! 'rule-no-turbo)
+             )
            (set! (-> self available) #f)
            (go-virtual die)
            )
