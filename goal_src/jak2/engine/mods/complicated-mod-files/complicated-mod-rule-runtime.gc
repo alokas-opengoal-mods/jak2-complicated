@@ -988,7 +988,7 @@
 (defun mod-rule-update-distancing ()
   (when (and (mod-rule-active? 'rule-distancing)
              (not (movie?))
-             (not (logtest? (-> *target* focus-status) (focus-status grabbed)))
+             (not (focus-test? *target* grabbed))
              )
     (if (<= (mod-check-nearest-enemy-distance) (-> (mod-rule-info-get 'rule-distancing) distance-goal))
       (mod-rule-fail! 'rule-distancing)
@@ -1125,7 +1125,7 @@
             *setting-control*
             )
     (let ((target-fov (* 182.04445 (-> *complicated-settings* pov-fov))))
-      (if (logtest? (-> *target* focus-status) (focus-status grabbed pilot))
+      (if (focus-test? *target* pilot grabbed)
           (begin
             (when (logtest? (-> *target* draw status) (draw-control-status no-draw-bounds2))
               (logclear! (-> *target* draw status) (draw-control-status no-draw-bounds2))
@@ -1154,7 +1154,7 @@
 
       (cond 
         ((or (= (-> *target* state name) 'target-turret-stance)
-            (logtest? (-> *target* focus-status) (focus-status pilot mech grabbed))
+            (focus-test? *target* pilot mech grabbed)
             )
           (mod-reset-cam-settings)
           (when (= (-> *target* state name) 'target-turret-stance)
@@ -1584,6 +1584,48 @@
   (none)
   )
 
+(defun mod-rule-update-lava-ground ()
+  (when (mod-rule-active? 'complication-lava-ground)
+    (when (= (mod (- (-> *MOD-rule-context-bank* lava-ground-next-time) (current-time)) (seconds 1)) 0)
+      (play-custom-sfx sound-timer-beep 20.0)
+      )
+    ;; When death timer reaches 0s
+    (when (>= (current-time) (-> *MOD-rule-context-bank* lava-ground-next-time))
+      (when (= (mod (current-time) (-> *MOD-rule-context-bank* lava-ground-next-time)) 0)
+        (play-custom-sfx sound-timer-warn 20.0)
+        )
+      ;; Keep ground deadly for 0.2 seconds
+      (process-spawn-function process
+        (lambda ()
+          (let ((start-time (current-time))) 
+            (until (time-elapsed? start-time (seconds 0.2))
+              (when (and (or (logtest? (-> *target* control status) (collide-status on-ground))
+                             (and (focus-test? *target* edge-grab)
+                                  (and *edge-grab-info*
+                                       ;; Edge grabbing vehicles is allowed
+                                       (not (type? (handle->process (-> *edge-grab-info* actor-handle)) vehicle))
+                                       )
+                                  )
+                             )
+                         (not (logtest? (-> *target* control status) (collide-status touch-actor)))
+                         (not (focus-test? *target* grabbed))
+                         (not (mod-target-on-mode? 'pilot))
+                         )
+                (mod-kill-target! 'melt)
+                )
+              (suspend)
+              )
+            )
+          )
+        )
+      ;; Reset death timer
+      (set! (-> *MOD-rule-context-bank* lava-ground-next-time)
+            (+ (current-time) (-> (mod-rule-info-get 'complication-lava-ground) time-goal)))
+      )
+    )
+  (none)
+  )
+
 (defun mod-rule-update-speed ()
   (when (and *target*
              (mod-rule-active? 'rule-speed)
@@ -1639,7 +1681,7 @@
       ;; (task-complete? *game-info* (game-task finalboss-movies))
       (and *setting-control* (-> *setting-control* user-current movie))
       (and *target*
-           (logtest? (-> *target* focus-status) (focus-status grabbed))
+           (focus-test? *target* grabbed)
            (!= (-> *target* state name) 'target-turret-stance)
            (not (task-node-open? (game-task-node city-play-onin-game-resolution)))
            (not (task-node-open? (game-task-node city-whack-resolution)))
@@ -1898,6 +1940,8 @@
         )
   (set! (-> *MOD-rule-context-bank* vehicle-hover-zone-time) 
         (+ (-> *MOD-rule-context-bank* vehicle-hover-zone-time) elapsed))
+  (set! (-> *MOD-rule-context-bank* lava-ground-next-time) 
+        (+ (-> *MOD-rule-context-bank* lava-ground-next-time) elapsed))
   (none)
   )
 
@@ -1917,7 +1961,9 @@
               )
             (when (or (movie?) 
                       ;; (and *target* (logtest? (-> *target* state-flags) (state-flags grabbed)))
-                      (and *target* (logtest? (-> *target* focus-status) (focus-status grabbed)))
+                      (and *target* 
+                           (focus-test? *target* grabbed)
+                           )
                       )
               (set-time! (-> *MOD-rule-context-bank* bus-driver-activate-time))
               )
@@ -1947,6 +1993,7 @@
             (mod-rule-update-stay-on-board)
             (mod-rule-update-board-speed)
             (mod-rule-update-most-wanted)
+            (mod-rule-update-lava-ground)
             ;; (mod-orb-hunt-update)
             (let ((target (mod-rule-target-slot-count)))
               (when (< target *mod-last-target-slot-count*)

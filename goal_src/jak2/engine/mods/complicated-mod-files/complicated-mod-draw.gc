@@ -463,17 +463,23 @@ This file is for the mod HUD draw functions
           (('complication-get-a-grip) 
             (set! label (text-id mod-hud-death))
             (let* ((elapsed (- (current-time) (-> *MOD-rule-context-bank* get-a-grip-last-grab)))
-                   (grip-left (max 0 (- (mod-apply-time-limit-multiplier time-goal) elapsed))))
+                   (time-left (max 0 (- (mod-apply-time-limit-multiplier time-goal) elapsed))))
               (set! value 
-                (string-format
-                  "~,,1fs"
-                  (/ (the float grip-left) (seconds 1))
+                (string-format "~,,1fs"
+                  (/ (the float time-left) (seconds 1))
                   )
-                ;; (string-format
-                ;;   "~,,1f/~,,1fs"
-                ;;   (/ (the float grip-left) (seconds 1))
-                ;;   (/ (the float time-goal) (seconds 1))
-                ;;   )
+                )
+              )
+            )
+          (('complication-lava-ground)
+            (set! label (text-id mod-hud-death))
+            (let* ((elapsed (- (-> *MOD-rule-context-bank* lava-ground-next-time) (current-time)))
+                   (time-left (max 0 (- time-goal elapsed)))
+                   )
+              (set! value 
+                (string-format "~,,1fs"
+                  (/ (the float elapsed) (seconds 1))
+                  )
                 )
               )
             )

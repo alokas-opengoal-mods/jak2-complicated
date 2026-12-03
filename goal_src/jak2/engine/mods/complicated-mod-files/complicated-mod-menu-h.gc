@@ -166,6 +166,7 @@
     (complication-flip-swap?        symbol)
     (complication-jump-heights?     symbol)
     (complication-collectanone?     symbol)
+    (complication-lava-ground?      symbol)
     
     ;; Punishments
     (punishment-fall-damage?        symbol)
@@ -314,6 +315,7 @@
   (set! (-> obj complication-flip-swap?)        #t)
   (set! (-> obj complication-jump-heights?)     #t)
   (set! (-> obj complication-collectanone?)     #t)
+  (set! (-> obj complication-lava-ground?)      #t)
   
   ;; Punishments
   (set! (-> obj punishment-fall-damage?)        #t)
@@ -559,6 +561,7 @@
       (('rule-stay-on-hover-zone) (-> *complicated-settings* rule-stay-on-hover-zone?))
       (('rule-safe-driving) (-> *complicated-settings* rule-safe-driving?))
       (('rule-gta) (-> *complicated-settings* rule-gta?))
+      (('complication-lava-ground) (-> *complicated-settings* complication-lava-ground?))
       (else #t)
       )
     )
@@ -1474,6 +1477,18 @@
       :get-value-fn (lambda () (-> *complicated-settings* complication-collectanone?))
       :on-confirm (lambda ((val symbol))
         (set! (-> *complicated-settings* complication-collectanone?) val)
+        ;; (complicated-settings-save)
+        )
+      )
+    (new 'static 'mod-menu-generic-boolean-option
+      :name (text-id complication-lava-ground-name)
+      :desc (text-id complication-lava-ground-desc)
+      :rule-id 'complication-lava-ground
+      :truthy-text (text-id progress-on)
+      :falsey-text (text-id progress-off)
+      :get-value-fn (lambda () (-> *complicated-settings* complication-lava-ground?))
+      :on-confirm (lambda ((val symbol))
+        (set! (-> *complicated-settings* complication-lava-ground?) val)
         ;; (complicated-settings-save)
         )
       )

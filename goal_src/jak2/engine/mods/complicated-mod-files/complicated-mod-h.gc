@@ -150,6 +150,7 @@ Process of adding a new condition:
     'rule-stay-on-hover-zone
     'rule-safe-driving
     'rule-gta
+    'complication-lava-ground
     )
   )
 
@@ -907,6 +908,17 @@ Process of adding a new condition:
       :duration (seconds 30)
       :roll-weight 30
       :counter-goal 5
+      :progress? #t
+      )
+    ;; complication-lava-ground
+    (new 'static 'mod-rule
+      :name-text (text-id complication-lava-ground-name)
+      :desc-text (text-id complication-lava-ground-desc)
+      :rule-id 'complication-lava-ground
+      :rule-type 'complication
+      :duration (seconds 60)
+      :roll-weight 40
+      :time-goal (seconds 3)
       :progress? #t
       )
     )

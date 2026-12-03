@@ -1085,6 +1085,8 @@
   (complication-jump-heights-desc #x6045)
   (complication-collectanone-name #x6046)
   (complication-collectanone-desc #x6047)
+  (complication-lava-ground-name #x6048)
+  (complication-lava-ground-desc #x6049)
 
   ;; Punishments
   (punishment-countdown-name #x7000)

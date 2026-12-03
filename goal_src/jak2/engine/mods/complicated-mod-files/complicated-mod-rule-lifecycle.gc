@@ -348,6 +348,10 @@
     (('rule-board-speed)
       (mod-set-board-max-speed! 2.0)
       )
+    (('complication-lava-ground)
+      (set! (-> *MOD-rule-context-bank* lava-ground-next-time) 
+            (+ (current-time) (-> (mod-rule-info-get 'complication-lava-ground) time-goal)))
+      )
     (else
       (none)
       )

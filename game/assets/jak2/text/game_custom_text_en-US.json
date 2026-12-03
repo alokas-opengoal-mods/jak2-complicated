@@ -536,6 +536,9 @@
   
   "6046": "Collecta-none",
   "6047": "Collectables kill you.",
+  
+  "6048": "Floor Is Lava",
+  "6049": "The ground is deadly every 3__seconds.",
 
 
   // Punishments

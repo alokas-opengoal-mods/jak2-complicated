@@ -112,6 +112,9 @@
     'complication-pov               'complication-closeup
     'complication-flip-swap         'complication-mirror
     'complication-jump-heights      'complication-jak-rabbit
+    'rule-road-rage                 'rule-safe-driving
+    'complication-lava-ground       'rule-red-light
+    'complication-lava-ground       'rule-grounded
     )
   )
 
@@ -1206,6 +1209,11 @@
         (and
           (city-level? level-name)
           (not (in-race?))
+          (not is-minigame?)
+          )
+        )
+      (('complication-lava-ground)
+        (and
           (not is-minigame?)
           )
         )
