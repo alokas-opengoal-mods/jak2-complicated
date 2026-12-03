@@ -1007,6 +1007,8 @@
   (rule-board-speed-desc #x503f)
   (rule-no-turbo-name #x5040)
   (rule-no-turbo-desc #x5041)
+  (rule-road-rage-name #x5042)
+  (rule-road-rage-desc #x5043)
 
   ;; Complications
   (complication-brittle-bones-name #x6000)

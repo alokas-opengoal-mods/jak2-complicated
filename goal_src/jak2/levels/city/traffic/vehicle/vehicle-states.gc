@@ -408,6 +408,7 @@
   :virtual #t
   :event vehicle-event-handler
   :enter (behavior ()
+    (mod-rule-counter-add-progress 'rule-road-rage 1) ;; Mod change
     (logclear! (-> self flags) (rigid-body-object-flag player-driving))
     (set-time! (-> self state-time))
     (vehicle-method-129 self)

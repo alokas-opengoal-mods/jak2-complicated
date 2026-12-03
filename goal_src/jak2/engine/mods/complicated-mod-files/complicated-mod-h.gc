@@ -146,6 +146,7 @@ Process of adding a new condition:
     'complication-jump-heights
     'complication-collectanone
     'rule-no-turbo
+    'rule-road-rage
     )
   )
 
@@ -861,6 +862,17 @@ Process of adding a new condition:
       :rule-type 'rule
       :duration (seconds 45)
       :roll-weight 60
+      :progress? #f
+      )
+    ;; rule-road-rage
+    (new 'static 'mod-rule
+      :name-text (text-id rule-road-rage-name)
+      :desc-text (text-id rule-road-rage-desc)
+      :rule-id 'rule-road-rage
+      :rule-type 'rule
+      :duration (seconds 30)
+      :roll-weight 30
+      :counter-goal 1
       :progress? #f
       )
     )
