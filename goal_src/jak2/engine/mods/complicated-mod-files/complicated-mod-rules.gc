@@ -1189,6 +1189,13 @@
           (not (task-node-open? (game-task-node city-krew-delivery-resolution)))
           )
         )
+      (('rule-stay-on-hover-zone)
+        (and
+          (city-level? level-name)
+          (not (in-race?))
+          is-pilot?
+          )
+        )
       (else #t)
       )
     )

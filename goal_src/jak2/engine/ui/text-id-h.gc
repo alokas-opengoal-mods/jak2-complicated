@@ -1009,6 +1009,8 @@
   (rule-no-turbo-desc #x5041)
   (rule-road-rage-name #x5042)
   (rule-road-rage-desc #x5043)
+  (rule-stay-on-hover-zone-name #x5044)
+  (rule-stay-on-hover-zone-desc #x5045)
 
   ;; Complications
   (complication-brittle-bones-name #x6000)

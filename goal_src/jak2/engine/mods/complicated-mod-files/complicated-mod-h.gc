@@ -147,6 +147,7 @@ Process of adding a new condition:
     'complication-collectanone
     'rule-no-turbo
     'rule-road-rage
+    'rule-stay-on-hover-zone
     )
   )
 
@@ -873,6 +874,16 @@ Process of adding a new condition:
       :duration (seconds 30)
       :roll-weight 30
       :counter-goal 1
+      :progress? #f
+      )
+    ;; rule-stay-on-hover-zone
+    (new 'static 'mod-rule
+      :name-text (text-id rule-stay-on-hover-zone-name)
+      :desc-text (text-id rule-stay-on-hover-zone-desc)
+      :rule-id 'rule-stay-on-hover-zone
+      :rule-type 'rule
+      :duration (seconds 45)
+      :roll-weight 40
       :progress? #f
       )
     )

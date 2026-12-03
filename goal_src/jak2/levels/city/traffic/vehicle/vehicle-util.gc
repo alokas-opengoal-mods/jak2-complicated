@@ -1093,6 +1093,10 @@
       (< (-> this flight-level-index) 1)
       )
     1
+    ;; Mod change
+    (when (logtest? (-> this flags) (rigid-body-object-flag player-driving))
+      (mod-rule-fail! 'rule-stay-on-hover-zone) 
+      )
     (cond
       ((< (+ 8192.0 (-> this rbody state position y)) (-> this flight-level))
        (when (logtest? (-> this flags) (rigid-body-object-flag player-driving))
@@ -1116,6 +1120,10 @@
           (not (logtest? (-> this flags) (rigid-body-object-flag player-driving)))
           )
       (> (-> this flight-level-index) 0)
+      )
+    ;; Mod change
+    (when (logtest? (-> this flags) (rigid-body-object-flag player-driving))
+      (mod-rule-fail! 'rule-stay-on-hover-zone) 
       )
     (when (logtest? (-> this flags) (rigid-body-object-flag player-driving))
       (sound-play "bike-down")

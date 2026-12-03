@@ -101,6 +101,7 @@
     (rule-board-speed?              symbol)
     (rule-no-turbo?                 symbol)
     (rule-road-rage?                symbol)
+    (rule-stay-on-hover-zone?       symbol)
 
     ;; Complications
     (complication-brittle-bones?    symbol)
@@ -272,6 +273,7 @@
   (set! (-> obj rule-board-speed?)              #t)
   (set! (-> obj rule-no-turbo?)                 #t)
   (set! (-> obj rule-road-rage?)                #t)
+  (set! (-> obj rule-stay-on-hover-zone?)       #t)
 
   ;; Complications
   (set! (-> obj complication-brittle-bones?)    #t)
@@ -550,6 +552,7 @@
       (('complication-collectanone) (-> *complicated-settings* complication-collectanone?))
       (('rule-no-turbo) (-> *complicated-settings* rule-no-turbo?))
       (('rule-road-rage) (-> *complicated-settings* rule-road-rage?))
+      (('rule-stay-on-hover-zone) (-> *complicated-settings* rule-stay-on-hover-zone?))
       (else #t)
       )
     )
@@ -1015,6 +1018,18 @@
       :get-value-fn (lambda () (-> *complicated-settings* rule-road-rage?))
       :on-confirm (lambda ((val symbol))
         (set! (-> *complicated-settings* rule-road-rage?) val)
+        ;; (complicated-settings-save)
+        )
+      )
+    (new 'static 'mod-menu-generic-boolean-option
+      :name (text-id rule-stay-on-hover-zone-name)
+      :desc (text-id rule-stay-on-hover-zone-desc)
+      :rule-id 'rule-stay-on-hover-zone
+      :truthy-text (text-id progress-on)
+      :falsey-text (text-id progress-off)
+      :get-value-fn (lambda () (-> *complicated-settings* rule-stay-on-hover-zone?))
+      :on-confirm (lambda ((val symbol))
+        (set! (-> *complicated-settings* rule-stay-on-hover-zone?) val)
         ;; (complicated-settings-save)
         )
       )
