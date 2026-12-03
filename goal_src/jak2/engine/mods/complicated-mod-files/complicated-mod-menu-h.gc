@@ -103,6 +103,7 @@
     (rule-road-rage?                symbol)
     (rule-stay-on-hover-zone?       symbol)
     (rule-safe-driving?             symbol)
+    (rule-gta?                      symbol)
 
     ;; Complications
     (complication-brittle-bones?    symbol)
@@ -276,6 +277,7 @@
   (set! (-> obj rule-road-rage?)                #t)
   (set! (-> obj rule-stay-on-hover-zone?)       #t)
   (set! (-> obj rule-safe-driving?)             #t)
+  (set! (-> obj rule-gta?)                      #t)
 
   ;; Complications
   (set! (-> obj complication-brittle-bones?)    #t)
@@ -556,6 +558,7 @@
       (('rule-road-rage) (-> *complicated-settings* rule-road-rage?))
       (('rule-stay-on-hover-zone) (-> *complicated-settings* rule-stay-on-hover-zone?))
       (('rule-safe-driving) (-> *complicated-settings* rule-safe-driving?))
+      (('rule-gta) (-> *complicated-settings* rule-gta?))
       (else #t)
       )
     )
@@ -1045,6 +1048,18 @@
       :get-value-fn (lambda () (-> *complicated-settings* rule-safe-driving?))
       :on-confirm (lambda ((val symbol))
         (set! (-> *complicated-settings* rule-safe-driving?) val)
+        ;; (complicated-settings-save)
+        )
+      )
+    (new 'static 'mod-menu-generic-boolean-option
+      :name (text-id rule-gta-name)
+      :desc (text-id rule-gta-desc)
+      :rule-id 'rule-gta
+      :truthy-text (text-id progress-on)
+      :falsey-text (text-id progress-off)
+      :get-value-fn (lambda () (-> *complicated-settings* rule-gta?))
+      :on-confirm (lambda ((val symbol))
+        (set! (-> *complicated-settings* rule-gta?) val)
         ;; (complicated-settings-save)
         )
       )

@@ -149,6 +149,7 @@ Process of adding a new condition:
     'rule-road-rage
     'rule-stay-on-hover-zone
     'rule-safe-driving
+    'rule-gta
     )
   )
 
@@ -896,6 +897,17 @@ Process of adding a new condition:
       :duration (seconds 45)
       :roll-weight 40
       :progress? #f
+      )
+    ;; rule-gta
+    (new 'static 'mod-rule
+      :name-text (text-id rule-gta-name)
+      :desc-text (text-id rule-gta-desc)
+      :rule-id 'rule-gta
+      :rule-type 'rule
+      :duration (seconds 30)
+      :roll-weight 30
+      :counter-goal 5
+      :progress? #t
       )
     )
   )

@@ -1187,6 +1187,7 @@
           (not (in-race?))
           (not (task-node-open? (game-task-node city-krew-delivery-delivery)))
           (not (task-node-open? (game-task-node city-krew-delivery-resolution)))
+          (not is-minigame?)
           )
         )
       (('rule-stay-on-hover-zone)
@@ -1199,6 +1200,13 @@
       (('rule-safe-driving)
         (and
           is-pilot?
+          )
+        )
+      (('rule-gta)
+        (and
+          (city-level? level-name)
+          (not (in-race?))
+          (not is-minigame?)
           )
         )
       (else #t)

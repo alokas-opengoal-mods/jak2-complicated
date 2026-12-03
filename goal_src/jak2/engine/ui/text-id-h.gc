@@ -1013,6 +1013,8 @@
   (rule-stay-on-hover-zone-desc #x5045)
   (rule-safe-driving-name #x5046)
   (rule-safe-driving-desc #x5047)
+  (rule-gta-name #x5048)
+  (rule-gta-desc #x5049)
 
   ;; Complications
   (complication-brittle-bones-name #x6000)

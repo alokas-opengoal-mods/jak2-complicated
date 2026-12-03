@@ -240,6 +240,8 @@
                       )
                     )
                   )
+                  (mod-rule-counter-add-progress 'rule-gta 1) ;; Mod change
+                  (format #t "Vehicle hijacked!~%")
                 )
               (if (and a0-20 (send-event a0-20 'knocked-off))
                   (put-rider-in-seat (the-as vehicle s4-1) s2-0 (the-as process-focusable #f))
