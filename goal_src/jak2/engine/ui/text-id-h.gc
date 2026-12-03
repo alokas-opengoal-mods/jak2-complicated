@@ -1011,6 +1011,8 @@
   (rule-road-rage-desc #x5043)
   (rule-stay-on-hover-zone-name #x5044)
   (rule-stay-on-hover-zone-desc #x5045)
+  (rule-safe-driving-name #x5046)
+  (rule-safe-driving-desc #x5047)
 
   ;; Complications
   (complication-brittle-bones-name #x6000)

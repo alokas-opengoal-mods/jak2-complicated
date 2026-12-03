@@ -148,6 +148,7 @@ Process of adding a new condition:
     'rule-no-turbo
     'rule-road-rage
     'rule-stay-on-hover-zone
+    'rule-safe-driving
     )
   )
 
@@ -881,6 +882,16 @@ Process of adding a new condition:
       :name-text (text-id rule-stay-on-hover-zone-name)
       :desc-text (text-id rule-stay-on-hover-zone-desc)
       :rule-id 'rule-stay-on-hover-zone
+      :rule-type 'rule
+      :duration (seconds 45)
+      :roll-weight 40
+      :progress? #f
+      )
+    ;; rule-safe-driving
+    (new 'static 'mod-rule
+      :name-text (text-id rule-safe-driving-name)
+      :desc-text (text-id rule-safe-driving-desc)
+      :rule-id 'rule-safe-driving
       :rule-type 'rule
       :duration (seconds 45)
       :roll-weight 40

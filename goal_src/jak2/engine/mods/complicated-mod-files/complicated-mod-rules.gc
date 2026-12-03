@@ -1196,6 +1196,11 @@
           is-pilot?
           )
         )
+      (('rule-safe-driving)
+        (and
+          is-pilot?
+          )
+        )
       (else #t)
       )
     )

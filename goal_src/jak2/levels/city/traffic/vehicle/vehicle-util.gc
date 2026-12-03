@@ -577,6 +577,11 @@
               (set! arg0 0.0))
           )
         )
+      ;; Mod change
+      (when (= this (handle->process (-> *target* pilot vehicle)))
+        (mod-rule-fail! 'rule-safe-driving)
+        )
+
       (set! (-> this hit-points) (- (-> this hit-points) (* arg0 (-> this damage-factor))))
       (let ((s4-1 (-> arg1 prim-id))
             (s3-0 0)

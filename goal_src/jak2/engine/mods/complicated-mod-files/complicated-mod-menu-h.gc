@@ -102,6 +102,7 @@
     (rule-no-turbo?                 symbol)
     (rule-road-rage?                symbol)
     (rule-stay-on-hover-zone?       symbol)
+    (rule-safe-driving?             symbol)
 
     ;; Complications
     (complication-brittle-bones?    symbol)
@@ -274,6 +275,7 @@
   (set! (-> obj rule-no-turbo?)                 #t)
   (set! (-> obj rule-road-rage?)                #t)
   (set! (-> obj rule-stay-on-hover-zone?)       #t)
+  (set! (-> obj rule-safe-driving?)             #t)
 
   ;; Complications
   (set! (-> obj complication-brittle-bones?)    #t)
@@ -553,6 +555,7 @@
       (('rule-no-turbo) (-> *complicated-settings* rule-no-turbo?))
       (('rule-road-rage) (-> *complicated-settings* rule-road-rage?))
       (('rule-stay-on-hover-zone) (-> *complicated-settings* rule-stay-on-hover-zone?))
+      (('rule-safe-driving) (-> *complicated-settings* rule-safe-driving?))
       (else #t)
       )
     )
@@ -1030,6 +1033,18 @@
       :get-value-fn (lambda () (-> *complicated-settings* rule-stay-on-hover-zone?))
       :on-confirm (lambda ((val symbol))
         (set! (-> *complicated-settings* rule-stay-on-hover-zone?) val)
+        ;; (complicated-settings-save)
+        )
+      )
+    (new 'static 'mod-menu-generic-boolean-option
+      :name (text-id rule-safe-driving-name)
+      :desc (text-id rule-safe-driving-desc)
+      :rule-id 'rule-safe-driving
+      :truthy-text (text-id progress-on)
+      :falsey-text (text-id progress-off)
+      :get-value-fn (lambda () (-> *complicated-settings* rule-safe-driving?))
+      :on-confirm (lambda ((val symbol))
+        (set! (-> *complicated-settings* rule-safe-driving?) val)
         ;; (complicated-settings-save)
         )
       )
