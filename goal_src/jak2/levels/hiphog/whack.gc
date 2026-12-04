@@ -1520,14 +1520,34 @@
       (('touch)
        (case (-> self mode)
          ((10)
-          (sound-play "whack-wrong")
-          (mod-rule-counter-add-progress 'rule-shocked 1) ;; Mod change
-          'die
+          ;; Mod change
+          (if (mod-rule-active? 'complication-whack-switch)
+            (begin
+              (sound-play "whack-gold")
+              (go-virtual idle)
+              'gold
+              )
+            (begin
+              (mod-rule-counter-add-progress 'rule-shocked 1)
+              (sound-play "whack-wrong")
+              'die
+              )
+            )
           )
          ((11)
-          (sound-play "whack-gold")
-          (go-virtual idle)
-          'gold
+          ;; Mod change
+          (if (mod-rule-active? 'complication-whack-switch)
+            (begin
+              (mod-rule-counter-add-progress 'rule-shocked 1)
+              (sound-play "whack-wrong")
+              'die
+              )
+            (begin
+              (sound-play "whack-gold")
+              (go-virtual idle)
+              'gold
+              )
+            )
           )
          (else
            (sound-play "whack-hit")

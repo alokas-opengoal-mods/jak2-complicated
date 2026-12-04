@@ -1584,6 +1584,10 @@
   (none)
   )
 
+
+(declare-type vehicle rigid-body-object)
+(define-extern vehicle type)
+
 (defun mod-rule-update-lava-ground ()
   (when (mod-rule-active? 'complication-lava-ground)
     (when (= (mod (- (-> *MOD-rule-context-bank* lava-ground-next-time) (current-time)) (seconds 1)) 0)

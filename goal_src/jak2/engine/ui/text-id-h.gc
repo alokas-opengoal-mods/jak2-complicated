@@ -1087,6 +1087,8 @@
   (complication-collectanone-desc #x6047)
   (complication-lava-ground-name #x6048)
   (complication-lava-ground-desc #x6049)
+  (complication-whack-switch-name #x604a)
+  (complication-whack-switch-desc #x604b)
 
   ;; Punishments
   (punishment-countdown-name #x7000)

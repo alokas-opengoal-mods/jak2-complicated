@@ -151,6 +151,7 @@ Process of adding a new condition:
     'rule-safe-driving
     'rule-gta
     'complication-lava-ground
+    'complication-whack-switch
     )
   )
 
@@ -920,6 +921,16 @@ Process of adding a new condition:
       :roll-weight 40
       :time-goal (seconds 3)
       :progress? #t
+      )
+    ;; complication-whack-switch
+    (new 'static 'mod-rule
+      :name-text (text-id complication-whack-switch-name)
+      :desc-text (text-id complication-whack-switch-desc)
+      :rule-id 'complication-whack-switch
+      :rule-type 'complication
+      :duration (seconds 30)
+      :roll-weight 60
+      :progress? #f
       )
     )
   )

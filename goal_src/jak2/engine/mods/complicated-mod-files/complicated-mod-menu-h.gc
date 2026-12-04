@@ -167,6 +167,7 @@
     (complication-jump-heights?     symbol)
     (complication-collectanone?     symbol)
     (complication-lava-ground?      symbol)
+    (complication-whack-switch?     symbol)
     
     ;; Punishments
     (punishment-fall-damage?        symbol)
@@ -316,6 +317,7 @@
   (set! (-> obj complication-jump-heights?)     #t)
   (set! (-> obj complication-collectanone?)     #t)
   (set! (-> obj complication-lava-ground?)      #t)
+  (set! (-> obj complication-whack-switch?)     #t)
   
   ;; Punishments
   (set! (-> obj punishment-fall-damage?)        #t)
@@ -562,6 +564,7 @@
       (('rule-safe-driving) (-> *complicated-settings* rule-safe-driving?))
       (('rule-gta) (-> *complicated-settings* rule-gta?))
       (('complication-lava-ground) (-> *complicated-settings* complication-lava-ground?))
+      (('complication-whack-switch) (-> *complicated-settings* complication-whack-switch?))
       (else #t)
       )
     )
@@ -1489,6 +1492,18 @@
       :get-value-fn (lambda () (-> *complicated-settings* complication-lava-ground?))
       :on-confirm (lambda ((val symbol))
         (set! (-> *complicated-settings* complication-lava-ground?) val)
+        ;; (complicated-settings-save)
+        )
+      )
+    (new 'static 'mod-menu-generic-boolean-option
+      :name (text-id complication-whack-switch-name)
+      :desc (text-id complication-whack-switch-desc)
+      :rule-id 'complication-whack-switch
+      :truthy-text (text-id progress-on)
+      :falsey-text (text-id progress-off)
+      :get-value-fn (lambda () (-> *complicated-settings* complication-whack-switch?))
+      :on-confirm (lambda ((val symbol))
+        (set! (-> *complicated-settings* complication-whack-switch?) val)
         ;; (complicated-settings-save)
         )
       )
