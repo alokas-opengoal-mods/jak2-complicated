@@ -152,6 +152,7 @@ Process of adding a new condition:
     'rule-gta
     'complication-lava-ground
     'complication-whack-switch
+    'complication-bad-symbol
     )
   )
 
@@ -930,6 +931,16 @@ Process of adding a new condition:
       :rule-type 'complication
       :duration (seconds 30)
       :roll-weight 60
+      :progress? #f
+      )
+    ;; complication-bad-symbol
+    (new 'static 'mod-rule
+      :name-text (text-id complication-bad-symbol-name)
+      :desc-text (text-id complication-bad-symbol-desc)
+      :rule-id 'complication-bad-symbol
+      :rule-type 'complication
+      :duration (seconds 30)
+      :roll-weight 100
       :progress? #f
       )
     )

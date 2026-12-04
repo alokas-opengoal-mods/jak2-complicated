@@ -198,7 +198,8 @@
    (fisher-caught             int32)
    (vehicle-hover-zone-time   time-frame)
    (car-trouble-triggered?    symbol)
-   (lava-ground-next-time  time-frame)
+   (lava-ground-next-time     time-frame)
+   (onin-bad-symbol         int8)
    )
   )
 
@@ -228,6 +229,7 @@
     :vehicle-hover-zone-time 0
     :car-trouble-triggered? #f
     :lava-ground-next-time 0
+    :onin-bad-symbol -10
     )
   )
 

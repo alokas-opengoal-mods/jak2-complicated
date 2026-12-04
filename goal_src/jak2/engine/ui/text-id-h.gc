@@ -1089,6 +1089,8 @@
   (complication-lava-ground-desc #x6049)
   (complication-whack-switch-name #x604a)
   (complication-whack-switch-desc #x604b)
+  (complication-bad-symbol-name #x604c)
+  (complication-bad-symbol-desc #x604d)
 
   ;; Punishments
   (punishment-countdown-name #x7000)

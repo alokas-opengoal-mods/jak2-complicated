@@ -1630,6 +1630,15 @@
   (none)
   )
 
+(defun mod-rule-check-bad-symbol ()
+  (cond 
+    ((mod-rule-active? 'complication-bad-symbol)
+      (-> *MOD-rule-context-bank* onin-bad-symbol)
+      )
+    (else -10)
+    )
+  )
+
 (defun mod-rule-update-speed ()
   (when (and *target*
              (mod-rule-active? 'rule-speed)

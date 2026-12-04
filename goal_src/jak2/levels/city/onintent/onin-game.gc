@@ -2238,8 +2238,29 @@
               (set! (-> this current-bonus) 1.0)
               )
             )
-          (set! (-> this last-type) arg0)
-          (+! (-> this score) (-> this current-bonus))
+          ;; Mod change
+          ;; (set! (-> this last-type) arg0)
+          ;; (+! (-> this score) (-> this current-bonus))
+          ;; Mod change
+          (if (= arg0 (mod-rule-check-bad-symbol))
+            (begin
+              (sound-play "onin-wrong")
+              (set! (-> this last-type) arg0)
+              (+! (-> this miss-count) 1)
+              (let ((speech (rand-vu-int-count 4)))
+                (case speech
+                  ((0) (talker-spawn-func (-> *talker-speech* 144) *entity-pool* (target-pos 0) (the-as region #f)))
+                  ((1) (talker-spawn-func (-> *talker-speech* 146) *entity-pool* (target-pos 0) (the-as region #f)))
+                  ((2) (talker-spawn-func (-> *talker-speech* 147) *entity-pool* (target-pos 0) (the-as region #f)))
+                  ((3) (talker-spawn-func (-> *talker-speech* 149) *entity-pool* (target-pos 0) (the-as region #f)))
+                  )
+                )
+              )
+            (begin
+              (set! (-> this last-type) arg0)
+              (+! (-> this score) (-> this current-bonus))
+              )
+            )
           )
         )
       (else
@@ -2293,8 +2314,23 @@
     (case message
       (('done)
        (sound-play "onin-splat")
-       (set! (-> self last-type) -1)
-       (+! (-> self miss-count) 1)
+      ;; Mod change
+      ;;  (set! (-> self last-type) -1)
+      ;;  (+! (-> self miss-count) 1)
+      ;; Mod change
+       (let ((bubble-type (-> (as-type proc onin-game-bubble) bubble-type)))
+        (if (= bubble-type (mod-rule-check-bad-symbol))
+          (begin
+            (set! (-> self last-type) bubble-type)
+            (+! (-> self score) (-> self current-bonus))
+            (sound-play "onin-pop")
+            )
+          (begin
+            (set! (-> self last-type) -1)
+            (+! (-> self miss-count) 1)
+            )
+          )
+        )
        (let ((v1-5 (rand-vu-int-count 2)))
          (cond
            ((zero? v1-5)

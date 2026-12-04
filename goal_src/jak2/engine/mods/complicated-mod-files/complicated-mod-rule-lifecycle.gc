@@ -468,6 +468,9 @@
     (('complication-most-wanted)
       (play-vag-sound "ds408")
       )
+    (('complication-bad-symbol)
+      (set! (-> *MOD-rule-context-bank* onin-bad-symbol) (mod-rand-int-range 0 4))
+      )
     (else
       (none)
       )
