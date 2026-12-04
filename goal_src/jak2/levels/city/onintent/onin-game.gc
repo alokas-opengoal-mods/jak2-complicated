@@ -2267,6 +2267,7 @@
         (sound-play "onin-wrong")
         (set! (-> this last-type) -1)
         (+! (-> this miss-count) 1)
+        (mod-rule-fail! 'rule-onin-curse) ;; Mod change
         (let ((v1-20 (rand-vu-int-count 4)))
           (cond
             ((zero? v1-20)
@@ -2326,6 +2327,7 @@
             (sound-play "onin-pop")
             )
           (begin
+            (mod-rule-fail! 'rule-onin-curse) ;; Mod change
             (set! (-> self last-type) -1)
             (+! (-> self miss-count) 1)
             )

@@ -104,6 +104,7 @@
     (rule-stay-on-hover-zone?       symbol)
     (rule-safe-driving?             symbol)
     (rule-gta?                      symbol)
+    (rule-onin-curse?               symbol)
 
     ;; Complications
     (complication-brittle-bones?    symbol)
@@ -281,6 +282,7 @@
   (set! (-> obj rule-stay-on-hover-zone?)       #t)
   (set! (-> obj rule-safe-driving?)             #t)
   (set! (-> obj rule-gta?)                      #t)
+  (set! (-> obj rule-onin-curse?)               #t)
 
   ;; Complications
   (set! (-> obj complication-brittle-bones?)    #t)
@@ -568,6 +570,7 @@
       (('complication-lava-ground) (-> *complicated-settings* complication-lava-ground?))
       (('complication-whack-switch) (-> *complicated-settings* complication-whack-switch?))
       (('complication-bad-symbol) (-> *complicated-settings* complication-bad-symbol?))
+      (('rule-onin-curse) (-> *complicated-settings* rule-onin-curse?))
       (else #t)
       )
     )
@@ -1069,6 +1072,18 @@
       :get-value-fn (lambda () (-> *complicated-settings* rule-gta?))
       :on-confirm (lambda ((val symbol))
         (set! (-> *complicated-settings* rule-gta?) val)
+        ;; (complicated-settings-save)
+        )
+      )
+    (new 'static 'mod-menu-generic-boolean-option
+      :name (text-id rule-onin-curse-name)
+      :desc (text-id rule-onin-curse-desc)
+      :rule-id 'rule-onin-curse
+      :truthy-text (text-id progress-on)
+      :falsey-text (text-id progress-off)
+      :get-value-fn (lambda () (-> *complicated-settings* rule-onin-curse?))
+      :on-confirm (lambda ((val symbol))
+        (set! (-> *complicated-settings* rule-onin-curse?) val)
         ;; (complicated-settings-save)
         )
       )

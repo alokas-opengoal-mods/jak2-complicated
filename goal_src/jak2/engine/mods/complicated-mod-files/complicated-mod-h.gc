@@ -153,6 +153,7 @@ Process of adding a new condition:
     'complication-lava-ground
     'complication-whack-switch
     'complication-bad-symbol
+    'rule-onin-curse
     )
   )
 
@@ -940,6 +941,16 @@ Process of adding a new condition:
       :rule-id 'complication-bad-symbol
       :rule-type 'complication
       :duration (seconds 30)
+      :roll-weight 100
+      :progress? #f
+      )
+    ;; rule-onin-curse
+    (new 'static 'mod-rule
+      :name-text (text-id rule-onin-curse-name)
+      :desc-text (text-id rule-onin-curse-desc)
+      :rule-id 'rule-onin-curse
+      :rule-type 'rule
+      :duration (seconds 45)
       :roll-weight 100
       :progress? #f
       )

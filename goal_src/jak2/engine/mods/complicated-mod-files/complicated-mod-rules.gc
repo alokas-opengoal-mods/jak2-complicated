@@ -1034,6 +1034,7 @@
         (and
           (level-can-shock? level-name)
           (not (in-race?))
+          (task-node-open? (game-task-node city-play-onin-game-resolution))
           )
         )
       (('complication-iron-man)
@@ -1221,6 +1222,9 @@
         (task-node-open? (game-task-node city-whack-resolution))
         )
       (('complication-bad-symbol)
+        (task-node-open? (game-task-node city-play-onin-game-resolution))
+        )
+      (('rule-onin-curse)
         (task-node-open? (game-task-node city-play-onin-game-resolution))
         )
       (else #t)

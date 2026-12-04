@@ -1015,6 +1015,8 @@
   (rule-safe-driving-desc #x5047)
   (rule-gta-name #x5048)
   (rule-gta-desc #x5049)
+  (rule-onin-curse-name #x504a)
+  (rule-onin-curse-desc #x504b)
 
   ;; Complications
   (complication-brittle-bones-name #x6000)
