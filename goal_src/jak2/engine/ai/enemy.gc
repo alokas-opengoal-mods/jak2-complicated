@@ -1596,6 +1596,18 @@
                         (type? (handle->process (-> this incoming attacker-handle)) turret)
                         )
                 (mod-rule-fail! 'rule-no-harm)
+
+                ;; rule-specialist
+                (let ((gun (case (-> *MOD-rule-context-bank* specialist-gun)
+                              ((0) (penetrate jak-red-shot))
+                              ((1) (penetrate jak-yellow-shot))
+                              ((2) (penetrate jak-blue-shot))
+                              ((3) (penetrate generic-attack))
+                              )))
+                  (when (not (logtest? (-> this incoming penetrate-using) gun))
+                    (mod-rule-fail! 'rule-specialist)
+                    )
+                  )
                 )
               (#cond
                 (PC_PORT

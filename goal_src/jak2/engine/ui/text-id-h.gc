@@ -1017,6 +1017,8 @@
   (rule-gta-desc #x5049)
   (rule-onin-curse-name #x504a)
   (rule-onin-curse-desc #x504b)
+  (rule-specialist-name #x504c)
+  (rule-specialist-desc #x504d)
 
   ;; Complications
   (complication-brittle-bones-name #x6000)

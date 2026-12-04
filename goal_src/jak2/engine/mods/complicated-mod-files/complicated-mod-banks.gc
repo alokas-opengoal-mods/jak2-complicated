@@ -199,7 +199,8 @@
    (vehicle-hover-zone-time   time-frame)
    (car-trouble-triggered?    symbol)
    (lava-ground-next-time     time-frame)
-   (onin-bad-symbol         int8)
+   (onin-bad-symbol           int8)
+   (specialist-gun            int8)
    )
   )
 
@@ -230,6 +231,7 @@
     :car-trouble-triggered? #f
     :lava-ground-next-time 0
     :onin-bad-symbol -10
+    :specialist-gun 0
     )
   )
 

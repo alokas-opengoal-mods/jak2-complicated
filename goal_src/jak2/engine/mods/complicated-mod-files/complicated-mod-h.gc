@@ -154,6 +154,7 @@ Process of adding a new condition:
     'complication-whack-switch
     'complication-bad-symbol
     'rule-onin-curse
+    'rule-specialist
     )
   )
 
@@ -952,6 +953,16 @@ Process of adding a new condition:
       :rule-type 'rule
       :duration (seconds 45)
       :roll-weight 100
+      :progress? #f
+      )
+    ;; rule-specialist
+    (new 'static 'mod-rule
+      :name-text (text-id rule-specialist-name)
+      :desc-text (text-id rule-specialist-desc)
+      :rule-id 'rule-specialist
+      :rule-type 'rule
+      :duration (seconds 45)
+      :roll-weight 50
       :progress? #f
       )
     )

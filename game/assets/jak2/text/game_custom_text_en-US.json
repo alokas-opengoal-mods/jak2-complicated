@@ -162,7 +162,7 @@
   "12ac": "Blaster",
   "12ad": "Scatter Gun",
   "12ae": "Vulcan Fury",
-  "12af": "Peacemaker",
+  "12af": "Peace Maker",
   "12b0": "JET-Board",
   "12b1": "JET-Board Trick",
   "12b2": "Titan Suit Punch",
@@ -435,6 +435,9 @@
 
   "504a": "Onin's Curse",
   "504b": "You miss one, you suffer the curse.",
+
+  "504c": "Specialist",
+  "504d": "Only attack enemies with the ~S.",
 
 
   // Complications

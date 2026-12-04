@@ -471,6 +471,9 @@
     (('complication-bad-symbol)
       (set! (-> *MOD-rule-context-bank* onin-bad-symbol) (mod-rand-int-range 0 4))
       )
+    (('rule-specialist)
+      (set! (-> *MOD-rule-context-bank* specialist-gun) (mod-rand-int-range 0 (get-gun-amount)))
+      )
     (else
       (none)
       )
