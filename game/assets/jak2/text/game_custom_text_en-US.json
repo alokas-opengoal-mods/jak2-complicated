@@ -528,7 +528,7 @@
   "603c": "Most Wanted",
   "603d": "Run.",
   
-  "603e": "Knockback",
+  "603e": "Featherweight",
   "603f": "Receive extra knockback from hits.",
   
   "6040": "Closeup",
@@ -554,6 +554,9 @@
   
   "604e": "BFG",
   "604f": "Big freaky giant.",
+  
+  "6050": "Airbender",
+  "6051": "Double jump to your heart's content.",
 
 
   // Punishments

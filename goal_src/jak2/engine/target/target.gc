@@ -7,6 +7,19 @@
 
 ;; DECOMP BEGINS
 
+;; Mod change
+(defun want-to-double-jump? ((self target))
+  (and (cpad-pressed? (-> self control cpad number) x)
+       (< (vector-dot (-> self control dynam gravity-normal) (-> self control transv))
+          (* 12288.0 (-> self darkjak-giant-interp) (-> self darkjak-giant-interp))
+          )
+       (and (< -61440.0 (vector-dot (-> self control dynam gravity-normal) (-> self control transv)))
+            (not (logtest? (water-flags touch-water) (-> self water flags)))
+            (not (logtest? (state-flags prevent-jump prevent-double-jump) (-> self state-flags)))
+            )
+    )
+  )
+
 (defbehavior target-falling-trans target ((arg0 symbol) (arg1 time-frame))
   (if (want-to-darkjak?)
       (go target-darkjak-get-on (darkjak-stage active))
@@ -1260,6 +1273,13 @@
                          )
             )
       )
+    ;; Mod change
+    (if (and (want-to-double-jump? self)
+             (not (mod-rule-active? 'complication-no-double-jump)) ;; Mod change
+             (mod-rule-active? 'complication-airbender) ;; Mod change
+             )
+        (go target-double-jump (-> *TARGET-bank* double-jump-height-min) (-> *TARGET-bank* double-jump-height-max))
+        )
     (if (and (cpad-pressed? (-> self control cpad number) square)
              (< (vector-dot (-> self control dynam gravity-normal) (-> self control transv)) 22118.4)
              (< -61440.0 (vector-dot (-> self control dynam gravity-normal) (-> self control transv)))
@@ -1394,6 +1414,13 @@
                          )
             )
       )
+    ;; Mod change
+    (if (and (want-to-double-jump? self)
+             (not (mod-rule-active? 'complication-no-double-jump)) ;; Mod change
+             (mod-rule-active? 'complication-airbender) ;; Mod change
+             )
+        (go target-double-jump (-> *TARGET-bank* double-jump-height-min) (-> *TARGET-bank* double-jump-height-max))
+        )
     ;; og:preserve-this - High FPS Fix - https://github.com/open-goal/jak-project/pull/3178
     (if (and (recently-pressed? square)
              (< (vector-dot (-> self control dynam gravity-normal) (-> self control transv)) 73728.0)
@@ -1517,6 +1544,13 @@
           )
         )
       )
+    ;; Mod change
+    (if (and (want-to-double-jump? self)
+             (not (mod-rule-active? 'complication-no-double-jump)) ;; Mod change
+             (mod-rule-active? 'complication-airbender) ;; Mod change
+             )
+        (go target-double-jump (-> *TARGET-bank* double-jump-height-min) (-> *TARGET-bank* double-jump-height-max))
+        )
     )
   :code (behavior ((arg0 float) (arg1 float) (arg2 symbol))
     (when (using-gun? self)
@@ -2707,6 +2741,13 @@
          )
         )
       )
+    ;; Mod change
+    (if (and (want-to-double-jump? self)
+             (not (mod-rule-active? 'complication-no-double-jump)) ;; Mod change
+             (mod-rule-active? 'complication-airbender) ;; Mod change
+             )
+        (go target-double-jump (-> *TARGET-bank* double-jump-height-min) (-> *TARGET-bank* double-jump-height-max))
+        )
     )
   :code (behavior ((arg0 symbol))
     (target-attack-air-anim)
@@ -2957,6 +2998,13 @@
                 )
         )
       )
+    ;; Mod change
+    (if (and (want-to-double-jump? self)
+             (not (mod-rule-active? 'complication-no-double-jump)) ;; Mod change
+             (mod-rule-active? 'complication-airbender) ;; Mod change
+             )
+        (go target-double-jump (-> *TARGET-bank* double-jump-height-min) (-> *TARGET-bank* double-jump-height-max))
+        )
     (if (and (cpad-pressed? (-> self control cpad number) circle)
              (and (can-feet? #f)
                   (let ((v1-65 (ja-group)))

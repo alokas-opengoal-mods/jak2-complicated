@@ -172,6 +172,7 @@
     (complication-whack-switch?     symbol)
     (complication-bad-symbol?       symbol)
     (complication-bfg?              symbol)
+    (complication-airbender?        symbol)
     
     ;; Punishments
     (punishment-fall-damage?        symbol)
@@ -326,6 +327,7 @@
   (set! (-> obj complication-whack-switch?)     #t)
   (set! (-> obj complication-bad-symbol?)       #t)
   (set! (-> obj complication-bfg?)              #t)
+  (set! (-> obj complication-airbender?)        #f)
   
   ;; Punishments
   (set! (-> obj punishment-fall-damage?)        #t)
@@ -577,6 +579,7 @@
       (('rule-onin-curse) (-> *complicated-settings* rule-onin-curse?))
       (('rule-specialist) (-> *complicated-settings* rule-specialist?))
       (('complication-bfg) (-> *complicated-settings* complication-bfg?))
+      (('complication-airbender) (-> *complicated-settings* complication-airbender?))
       (else #t)
       )
     )
@@ -1564,6 +1567,18 @@
       :get-value-fn (lambda () (-> *complicated-settings* complication-bfg?))
       :on-confirm (lambda ((val symbol))
         (set! (-> *complicated-settings* complication-bfg?) val)
+        ;; (complicated-settings-save)
+        )
+      )
+    (new 'static 'mod-menu-generic-boolean-option
+      :name (text-id complication-airbender-name)
+      :desc (text-id complication-airbender-desc)
+      :rule-id 'complication-airbender
+      :truthy-text (text-id progress-on)
+      :falsey-text (text-id progress-off)
+      :get-value-fn (lambda () (-> *complicated-settings* complication-airbender?))
+      :on-confirm (lambda ((val symbol))
+        (set! (-> *complicated-settings* complication-airbender?) val)
         ;; (complicated-settings-save)
         )
       )

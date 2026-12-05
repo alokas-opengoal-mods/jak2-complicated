@@ -1097,6 +1097,8 @@
   (complication-bad-symbol-desc #x604d)
   (complication-bfg-name #x604e)
   (complication-bfg-desc #x604f)
+  (complication-airbender-name #x6050)
+  (complication-airbender-desc #x6051)
 
   ;; Punishments
   (punishment-countdown-name #x7000)

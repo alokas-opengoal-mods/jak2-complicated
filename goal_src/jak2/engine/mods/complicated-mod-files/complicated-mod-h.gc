@@ -156,6 +156,7 @@ Process of adding a new condition:
     'rule-onin-curse
     'rule-specialist
     'complication-bfg
+    'complication-airbender
     )
   )
 
@@ -974,6 +975,16 @@ Process of adding a new condition:
       :rule-type 'complication
       :duration (seconds 30)
       :roll-weight 40
+      :progress? #f
+      )
+    ;; complication-airbender
+    (new 'static 'mod-rule
+      :name-text (text-id complication-airbender-name)
+      :desc-text (text-id complication-airbender-desc)
+      :rule-id 'complication-airbender
+      :rule-type 'complication
+      :duration (seconds 30)
+      :roll-weight 20
       :progress? #f
       )
     )
