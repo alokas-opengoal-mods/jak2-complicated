@@ -772,6 +772,7 @@
   "Roll conditions for each rule"
   (let ((is-pilot? (or (mod-target-on-mode? 'pilot)
                        (mod-target-on-mode? 'racer)))
+        (is-darkjak? (mod-target-on-mode? 'darkjak))
         (is-mech? (mod-target-on-mode? 'mech))
         (is-turret? (= (-> *target* state name) 'target-turret-stance))
         (is-indax? (mod-target-on-mode? 'indax))
@@ -1234,6 +1235,14 @@
           (not is-mech?)
           (not is-indax?)
           (not (in-race?))
+          )
+        )
+      (('complication-bfg)
+        (and
+          (not is-turret?)
+          (not is-mech?)
+          (not is-indax?)
+          (not is-pilot?)
           )
         )
       (else #t)

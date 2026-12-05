@@ -1630,6 +1630,16 @@
   (none)
   )
 
+(defun mod-rule-update-bfg ()
+  (when (and *target*
+             (mod-rule-active? 'complication-bfg)
+             (not (mod-target-on-mode? 'darkjak))
+             )
+    (turn-into-darkjak)
+    )
+  (none)
+  )
+
 (defun mod-rule-check-bad-symbol ()
   (cond 
     ((mod-rule-active? 'complication-bad-symbol)
@@ -2007,6 +2017,7 @@
             (mod-rule-update-board-speed)
             (mod-rule-update-most-wanted)
             (mod-rule-update-lava-ground)
+            (mod-rule-update-bfg)
             ;; (mod-orb-hunt-update)
             (let ((target (mod-rule-target-slot-count)))
               (when (< target *mod-last-target-slot-count*)

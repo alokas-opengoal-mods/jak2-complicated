@@ -155,6 +155,7 @@ Process of adding a new condition:
     'complication-bad-symbol
     'rule-onin-curse
     'rule-specialist
+    'complication-bfg
     )
   )
 
@@ -963,6 +964,16 @@ Process of adding a new condition:
       :rule-type 'rule
       :duration (seconds 45)
       :roll-weight 50
+      :progress? #f
+      )
+    ;; complication-bfg
+    (new 'static 'mod-rule
+      :name-text (text-id complication-bfg-name)
+      :desc-text (text-id complication-bfg-desc)
+      :rule-id 'complication-bfg
+      :rule-type 'complication
+      :duration (seconds 30)
+      :roll-weight 40
       :progress? #f
       )
     )

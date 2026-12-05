@@ -1095,6 +1095,8 @@
   (complication-whack-switch-desc #x604b)
   (complication-bad-symbol-name #x604c)
   (complication-bad-symbol-desc #x604d)
+  (complication-bfg-name #x604e)
+  (complication-bfg-desc #x604f)
 
   ;; Punishments
   (punishment-countdown-name #x7000)

@@ -443,3 +443,7 @@ if the result of rand-vu-int-range is 1, then DANCE! if it is not 1, then Don't 
     count
     )
   )
+
+(defun turn-into-darkjak ()
+  (send-event *target* 'change-mode 'darkjak #f (darkjak-stage force-on active))
+  )

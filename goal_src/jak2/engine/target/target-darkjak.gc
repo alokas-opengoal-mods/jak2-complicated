@@ -337,6 +337,11 @@
         (suspend)
         )
       )
+    ;; Mod change
+    (when (mod-rule-active? 'complication-bfg)
+      (go target-darkjak-giant)
+      )
+
     (let ((s5-2 (sound-play "djak-transform")))
       (cond
         ((task-node-open? (game-task-node city-help-kid-battle))
