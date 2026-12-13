@@ -65,7 +65,10 @@
 
   // If you have any custom models in the "custom_assets/jak2/models/custom_levels" folder that you want to use in your level, add them to this list.
   // Note: Like with art groups, these should also be added to your level's .gd file.
-  "custom_models": ["test-actor"],
+  "custom_models": [
+    "test-actor",
+    "mod-clock" // Mod change
+    ],
 
   // Any textures you want to include in your custom level.
   // This is mainly useful for textures which are not in the common level files and have no art group associated with them.
@@ -291,6 +294,42 @@
       "bsphere": [5.41, 3.5, 28.42, 10], // bounding sphere
       "lump": {
         "name": "test-actor"
+      }
+    },
+    // Mod change
+    {
+      "trans": [-7.67, 1.04, 25.0],
+      "etype": "mod-clock",
+      "game_task": 0,
+      "quat": [0, 0, 0, 1],
+      "bsphere": [-7.67, 1.04, 26.68, 1.0],
+      "lump": {
+        "name": "test-mod-clock-1",
+        "tier": ["int32", 1]
+      }
+    },
+    // Mod change
+    {
+      "trans": [-7.67, 1.04, 20.0],
+      "etype": "mod-clock",
+      "game_task": 0,
+      "quat": [0, 0, 0, 1],
+      "bsphere": [-7.67, 1.04, 20.0, 1.0],
+      "lump": {
+        "name": "test-mod-clock-2",
+        "tier": ["int32", 2]
+      }
+    },
+    // Mod change
+    {
+      "trans": [-7.67, 1.04, 15.0],
+      "etype": "mod-clock",
+      "game_task": 0,
+      "quat": [0, 0, 0, 1],
+      "bsphere": [-7.67, 1.04, 15.0, 1.0],
+      "lump": {
+        "name": "test-mod-clock-3",
+        "tier": ["int32", 3]
       }
     },
     {

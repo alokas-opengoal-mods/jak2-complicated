@@ -324,6 +324,7 @@
 ;; - joint-channel: how many joint channels the actor should have. defaults to 6.
 ;; more complicated actors like jak that make a lot of use of animation blending can have 24+ channels.
 (build-actor "test-actor" :force-run #t :gen-mesh #t)
+(build-actor "mod-clock" :gen-mesh #f) ;; Mod change
 
 ;;;;;;;;;;;;;;;;;;;;;
 ;; ANIMATIONS

@@ -237,7 +237,9 @@
                ;; copy textures
                (let ((tpage-id (second (string-split (symbol->string (first (string-split file-name "."))) "-"))))
                 (set! textures (cons tpage-id textures))))
-              ((string-ends-with? file-name ".go")
+              ((and (string-ends-with? file-name ".go") 
+                    (not (eq? file-name "mod-clock-ag.go")) ;; Mod change: hack to prevent generating the ag twice (thanks barg)
+                    )
                ;; copy art files
                (set! gos (cons (stem file-name) gos))))
             ;; Update the map so this file isn't processed again

@@ -1290,4 +1290,11 @@
 (defconstant group-ctygenc-vertical-vent (-> *part-group-id-table* 852))
 (defconstant group-ctygenc-sign-8x4 (-> *part-group-id-table* 853))
 (defconstant group-ctygenc-sign-4x8 (-> *part-group-id-table* 854))
+;; Mod change
+(defconstant group-mod-clock-1-glow (-> *part-group-id-table* 1300))
+(defconstant group-mod-clock-1-collect (-> *part-group-id-table* 1301))
+(defconstant group-mod-clock-2-glow (-> *part-group-id-table* 1302))
+(defconstant group-mod-clock-2-collect (-> *part-group-id-table* 1303))
+(defconstant group-mod-clock-3-glow (-> *part-group-id-table* 1304))
+(defconstant group-mod-clock-3-collect (-> *part-group-id-table* 1305))
 

@@ -483,6 +483,7 @@
   "mod-settings.o" ;; added ;;mod-base-change
   "mod-common-functions.o" ;; added
 
+  ;; Mod change: added
   "target-indax.o"
   "jak-indax+0-ag.go"
   "mech-part.o"
@@ -493,17 +494,18 @@
   "mech-ag.go"
   "jak-mech+0-ag.go"
   "grunt-mech-anims+0-ag.go"
-
-  "complicated-mod-h.o" ;; Mod change: added
-  "complicated-mod-common.o" ;; Mod change: added
-  "complicated-mod-rules.o" ;; Mod change: added
-  "complicated-mod-gameplay.o" ;; Mod change: added
-  "complicated-mod-punishments.o" ;; Mod change: added
-  "complicated-mod-rule-lifecycle.o" ;; Mod change: added
-  "complicated-mod-rule-runtime.o" ;; Mod change: added
-  "complicated-mod-state.o" ;; Mod change: added
-  "complicated-mod-draw.o" ;; Mod change: added
-  "complicated-mod-menu-draw.o" ;; Mod change: added
+  "complicated-mod-h.o"
+  "complicated-mod-common.o"
+  "complicated-mod-rules.o"
+  "complicated-mod-gameplay.o"
+  "complicated-mod-punishments.o"
+  "complicated-mod-rule-lifecycle.o"
+  "complicated-mod-rule-runtime.o"
+  "complicated-mod-state.o"
+  "complicated-mod-draw.o"
+  "complicated-mod-menu-draw.o"
+  "mod-clock.o"
+  "mod-clock-ag.go"
   
   "orb-placer.o" ;; added
   "mod-custom-code.o" ;; added
