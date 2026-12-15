@@ -102,9 +102,15 @@ an orb |#
 
   (when *target*
     (let ((mat (-> *target* control ground-pat material)))
-      (when (not (mod-target-airborne?))
-        (if (= mat (pat-material ice)) (mod-rule-fail! 'rule-cold-feet))
-        (if (= mat (pat-material grass)) (mod-rule-counter-add-progress 'rule-touch-grass 1))
+      (when (logtest? (-> *target* control status) (collide-status on-surface on-ground touch-surface))
+        (case mat
+          (((pat-material ice))
+            (mod-rule-fail! 'rule-cold-feet)
+            )
+          (((pat-material grass))
+            (mod-rule-counter-add-progress 'rule-touch-grass 1)
+            )
+          )
         )
       )
     )

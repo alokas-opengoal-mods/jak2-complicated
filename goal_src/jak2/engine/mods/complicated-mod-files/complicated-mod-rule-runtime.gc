@@ -1594,7 +1594,9 @@
       (play-custom-sfx sound-timer-beep 20.0)
       )
     ;; When death timer reaches 0s
-    (when (>= (current-time) (-> *MOD-rule-context-bank* lava-ground-next-time))
+    (when (and (>= (current-time) (-> *MOD-rule-context-bank* lava-ground-next-time))
+               (>= (current-time) (-> *MOD-rule-context-bank* lava-ground-grace-period))
+               )
       (when (= (mod (current-time) (-> *MOD-rule-context-bank* lava-ground-next-time)) 0)
         (play-custom-sfx sound-timer-warn 20.0)
         )
@@ -1963,8 +1965,8 @@
         )
   (set! (-> *MOD-rule-context-bank* vehicle-hover-zone-time) 
         (+ (-> *MOD-rule-context-bank* vehicle-hover-zone-time) elapsed))
-  (set! (-> *MOD-rule-context-bank* lava-ground-next-time) 
-        (+ (-> *MOD-rule-context-bank* lava-ground-next-time) elapsed))
+  ;; (set! (-> *MOD-rule-context-bank* lava-ground-next-time) 
+  ;;       (+ (-> *MOD-rule-context-bank* lava-ground-next-time) elapsed))
   (none)
   )
 

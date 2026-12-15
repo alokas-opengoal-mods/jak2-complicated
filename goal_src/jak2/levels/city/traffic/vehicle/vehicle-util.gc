@@ -578,7 +578,9 @@
           )
         )
       ;; Mod change
-      (when (= this (handle->process (-> *target* pilot vehicle)))
+      (when (and (= this (handle->process (-> *target* pilot vehicle)))
+                 (logtest? (-> this flags) (rigid-body-object-flag player-driving))
+                 )
         (mod-rule-fail! 'rule-safe-driving)
         )
 

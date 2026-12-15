@@ -261,7 +261,7 @@ Process of adding a new condition:
       :desc-text (text-id rule-keep-it-low-desc)
       :rule-id 'rule-keep-it-low
       :rule-type 'rule
-      :duration (seconds 90)
+      :duration (seconds 60)
       :roll-weight 55
       :progress? #f
       )
@@ -493,7 +493,7 @@ Process of adding a new condition:
       :desc-text (text-id complication-no-double-jump-desc)
       :rule-id 'complication-no-double-jump
       :rule-type 'complication
-      :duration (seconds 60)
+      :duration (seconds 30)
       :roll-weight 52
       :progress? #f
       )

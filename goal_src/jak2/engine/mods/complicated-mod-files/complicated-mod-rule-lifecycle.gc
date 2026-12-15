@@ -351,6 +351,8 @@
     (('complication-lava-ground)
       (set! (-> *MOD-rule-context-bank* lava-ground-next-time) 
             (+ (current-time) (-> (mod-rule-info-get 'complication-lava-ground) time-goal)))
+      (set! (-> *MOD-rule-context-bank* lava-ground-grace-period) 
+            (+ (current-time) (-> (mod-rule-info-get 'complication-lava-ground) grace-period)))
       )
     (else
       (none)

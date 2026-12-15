@@ -844,6 +844,7 @@
         )
       (('complication-glare)
         (and
+          (not (city-level? level-name))
           (not (sparse-enemy-level? level-name))
           (not (in-race?))
           (not is-minigame?)
@@ -851,7 +852,12 @@
         )
       (('rule-flop-this)
         (and
-          (not (sparse-enemy-level? level-name))
+          (or
+            (not (sparse-enemy-level? level-name))
+            (and (city-level? level-name)
+                 (> (get-traffic-alert-level) 0)
+                 )
+            )
           (not (in-race?))
           (not (in-bossfight?))
           (not is-minigame?)
