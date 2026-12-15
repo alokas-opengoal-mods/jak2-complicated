@@ -115,6 +115,8 @@
     'rule-road-rage                 'rule-safe-driving
     'complication-lava-ground       'rule-red-light
     'complication-lava-ground       'rule-grounded
+    'complication-fast-target       'complication-slow-target
+    'complication-fast-entities     'complication-slow-entities
     )
   )
 
@@ -854,9 +856,9 @@
         (and
           (or
             (not (sparse-enemy-level? level-name))
-            (and (city-level? level-name)
-                 (> (get-traffic-alert-level) 0)
-                 )
+            (not (and (city-level? level-name)
+                      (<= (get-traffic-alert-level) 0)
+                      ))
             )
           (not (in-race?))
           (not (in-bossfight?))
