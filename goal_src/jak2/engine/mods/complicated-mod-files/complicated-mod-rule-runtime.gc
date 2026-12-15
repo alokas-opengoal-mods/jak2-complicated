@@ -208,7 +208,18 @@
 
 (defun mod-rule-reroll-slot ((slot int) (apply-buffer symbol))
   (mod-rule-deactivate-slot slot)
-  (mod-rule-schedule-slot slot 'mod-rule-pending-roll apply-buffer)
+  (if apply-buffer
+    (mod-rule-schedule-slot slot 'mod-rule-pending-roll #t)
+    (let ((chosen (mod-rule-pick-weighted-id)))
+      (if chosen
+        (begin
+          (mod-rule-activate-slot slot chosen)
+          (mod-rule-record-roll! chosen)
+          )
+        (mod-rule-clear-slot slot)
+        )
+      )
+    )
   (none)
   )
 
@@ -1702,16 +1713,18 @@
 
 
 (defun global-countdown-paused? ()
-  (or (movie?)
-      ;; (task-complete? *game-info* (game-task finalboss-movies))
-      (and *setting-control* (-> *setting-control* user-current movie))
-      (and *target*
-           (focus-test? *target* grabbed)
-           (!= (-> *target* state name) 'target-turret-stance)
-           (not (task-node-open? (game-task-node city-play-onin-game-resolution)))
-           (not (task-node-open? (game-task-node city-whack-resolution)))
-           )
-      )
+  (the symbol
+    (or (movie?)
+        ;; (task-complete? *game-info* (game-task finalboss-movies))
+        (and *setting-control* (-> *setting-control* user-current movie))
+        (and *target*
+            (focus-test? *target* grabbed)
+            (!= (-> *target* state name) 'target-turret-stance)
+            (not (task-node-open? (game-task-node city-play-onin-game-resolution)))
+            (not (task-node-open? (game-task-node city-whack-resolution)))
+            )
+        )
+    )
   )
 
 
@@ -1977,12 +1990,14 @@
       (let ((elapsed (- (current-time) (-> *MOD-rule-context-bank* last-update-time))))
         (when (or (< elapsed 0) (> elapsed (seconds 10)))
           (mod-shift-all-timers! elapsed)
+          (set-time! (-> *MOD-rule-context-bank* last-update-time))
           (set! elapsed 0)
           )
         (cond
           ((global-countdown-paused?)
             (when (> elapsed 0)
               (mod-shift-all-timers! elapsed)
+              (set-time! (-> *MOD-rule-context-bank* last-update-time))
               )
             (when (or (movie?) 
                       ;; (and *target* (logtest? (-> *target* state-flags) (state-flags grabbed)))

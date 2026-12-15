@@ -15,6 +15,17 @@
              id
              (or (not (eq? id 'mod-rule-pending-roll)) (mod-rule-roll-possible?))
              )
+    ;; Shift existing timers before adding a new one so stale manager elapsed
+    ;; time cannot be applied to the newly-created countdown.
+    (let ((elapsed (- (current-time) (-> *MOD-rule-context-bank* last-update-time))))
+      (when (or (< elapsed 0)
+                (> elapsed (seconds 10))
+                (and (> elapsed 0) (global-countdown-paused?))
+                )
+        (mod-shift-all-timers! elapsed)
+        (set-time! (-> *MOD-rule-context-bank* last-update-time))
+        )
+      )
     (set! (-> (-> *MOD-rule-slot-bank* pending-slots) slot) id)
     (set! (-> (-> *MOD-rule-slot-bank* roll-ready-times) slot)
           (+ (current-time) 

@@ -61,6 +61,8 @@
 (define-extern mod-rule-twist-check-and-mark! (function int symbol none))
 (define-extern mod-rule-twist-marked-slot? (function int symbol))
 (define-extern mod-rule-resolve! (function int symbol symbol none))
+(define-extern mod-shift-all-timers! (function time-frame none))
+(define-extern global-countdown-paused? (function symbol))
 ;; (define-extern mod-condition-enabled? (function symbol symbol))
 (define-extern complicated-get-seed (function uint))
 (define-extern spawn-money (function vector float symbol handle))
