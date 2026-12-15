@@ -320,6 +320,8 @@
   "403f": "Camera sensitivity for the POV rule.",
   "4040": "POV Camera FOV",
   "4041": "Camera field of view for the POV rule.",
+  "4042": "Pass",
+  "4043": "Passes",
   
   // Rules
   "5000": "Unknown rule",

@@ -1102,6 +1102,96 @@
   (none)
   )
 
+
+;; Mod change
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;          PASS HUD           ;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(deftype hud-passes (hud) ())
+
+(define-extern text-id->string (function text-id string))
+
+(defmethod init-callback ((this hud-passes))
+  (set! (-> this gui-id)
+        (add-process *gui-control* this (gui-channel hud-center-right) (gui-action hidden) (-> this name) 81920.0 0)
+        )
+  0
+  (none)
+  )
+
+(defmethod draw ((this hud-passes))
+  (when (-> *MOD-countdown-bank* active?)
+    (with-dma-buffer-add-bucket ((buf (-> (current-frame) global-buf)) (bucket-id debug-no-zbuf1))
+      (let* ((passes-flags (font-flags shadow kerning large middle))
+              (passes-scale 0.9)
+              (credits-scale 0.4)
+              (label
+                (if (= (-> *MOD-pass-bank* passes) 1)
+                  (text-id mod-hud-label-pass)
+                  (text-id mod-hud-label-passes)
+                  )
+                )
+              (text-x 445)
+              (text-y 210)
+              (x-offset 100)
+              (center-x (the int (+ (the float text-x) (* (the float x-offset) (-> this offset)) 20)))
+              )
+        ;; passes
+        (draw-string-xy-scaled
+          (string-format "~D"
+            (-> *MOD-pass-bank* passes)
+            )
+          buf
+          center-x
+          text-y
+          (font-color pink)
+          passes-flags
+          passes-scale
+          )
+
+        ;; credits
+        (draw-string-xy-scaled
+          (string-format "~D/~D"
+            (-> *MOD-pass-bank* credits)
+            (pass-credits-required-value)
+            )
+          buf
+          center-x
+          (+ text-y -15)
+          (font-color white)
+          passes-flags
+          credits-scale
+          )
+
+        ;; label
+        (draw-string-xy-scaled
+          (text-id->string label)
+          buf
+          center-x
+          (+ text-y 30)
+          (font-color white)
+          passes-flags
+          credits-scale
+          )
+        )
+      )
+    )
+  0
+  (none)
+  )
+
+(defmethod update-values ((this hud-passes))
+  (when (-> *MOD-countdown-bank* active?)
+    (set! (-> this values 0 target) (-> *MOD-pass-bank* passes))
+    (set! (-> this values 1 target) (-> *MOD-pass-bank* credits))
+    ((method-of-type hud update-values) this)
+    )
+  0
+  (none)
+  )
+
+
 (defun activate-hud ((arg0 target))
   (process-spawn hud-dark-eco-symbol :init hud-init-by-other :to arg0)
   (process-spawn hud-health :init hud-init-by-other :to arg0)
@@ -1109,6 +1199,7 @@
   (set! *hud-skullgem* (process-spawn hud-skullgem :init hud-init-by-other :to arg0))
   (process-spawn hud-skill :init hud-init-by-other :to arg0)
   (process-spawn hud-gun :init hud-init-by-other :to arg0)
+  (process-spawn hud-passes :init hud-init-by-other :to arg0) ;; Mod change
   0
   (none)
   )

@@ -939,6 +939,8 @@
   (mod-progress-pov-cam-sensitivity-desc #x403f)
   (mod-progress-pov-fov-name #x4040)
   (mod-progress-pov-fov-desc #x4041)
+  (mod-hud-label-pass #x4042)
+  (mod-hud-label-passes #x4043)
 
   ;; Rules
   (unknown-rule-name #x5000)

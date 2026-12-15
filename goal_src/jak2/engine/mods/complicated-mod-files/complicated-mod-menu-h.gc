@@ -2019,9 +2019,9 @@
     :step 1.0
     :show-decimal? #f
     :units #f
-    :get-value-fn (lambda () (-> *complicated-settings* pass-credits-required))
-    :on-confirm (lambda ((val int))
-      (set! (-> *complicated-settings* pass-credits-required) val)
+    :get-value-fn (lambda () (the float (-> *complicated-settings* pass-credits-required)))
+    :on-confirm (lambda ((val float))
+      (set! (-> *complicated-settings* pass-credits-required) (the int val))
       ;; (complicated-settings-save)
       )
     )
@@ -2036,9 +2036,9 @@
     :step 1.0
     :show-decimal? #f
     :units #f
-    :get-value-fn (lambda () (-> *complicated-settings* target-slot-count))
-    :on-confirm (lambda ((val int))
-      (set! (-> *complicated-settings* target-slot-count) val)
+    :get-value-fn (lambda () (the float (-> *complicated-settings* target-slot-count)))
+    :on-confirm (lambda ((val float))
+      (set! (-> *complicated-settings* target-slot-count) (the int val))
       ;; (complicated-settings-save)
       )
     )

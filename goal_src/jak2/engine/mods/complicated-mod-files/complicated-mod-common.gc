@@ -67,7 +67,6 @@
 (define-extern complicated-get-seed (function uint))
 (define-extern spawn-money (function vector float symbol handle))
 (define-extern mod-rule-counter-add-progress (function symbol int none))
-(define-extern target-slot-count-value (function int))
 (define-extern mod-rule-roll-possible? (function symbol))
 
 (defun tier-1-increment-value ()
@@ -130,7 +129,7 @@
 (define *mod-rule-idle-recheck-time* 0)
 
 (defun mod-rule-target-slot-count ()
-  (max 0 (min *mod-rule-slot-count* (-> *complicated-settings* target-slot-count)))
+  (max 0 (min *mod-rule-slot-count* (target-slot-count-value)))
   )
 
 (defun mod-rng-hash-u32 ((x uint))

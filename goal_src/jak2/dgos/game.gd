@@ -368,6 +368,7 @@
   "pov-camera.o"
   "powerups.o"
   "crates.o"
+  "complicated-mod-banks.o" ;; Mod change: added
   "hud.o"
   "hud-classes.o"
   "progress-static.o"
@@ -378,9 +379,6 @@
   "progress-draw.o"
   "progress-draw-pc.o" ;; added
   "progress-generic-draw-pc.o" ;; added
-  
-  "complicated-mod-banks.o" ;; Mod change: added
-
   "ocean.o"
   "ocean-vu0.o"
   "ocean-texture.o"
