@@ -157,6 +157,7 @@ Process of adding a new condition:
     'rule-specialist
     'complication-bfg
     'complication-airbender
+    'rule-trigger-happy
     )
   )
 
@@ -986,6 +987,17 @@ Process of adding a new condition:
       :duration (seconds 30)
       :roll-weight 20
       :progress? #f
+      )
+    ;; rule-trigger-happy
+    (new 'static 'mod-rule
+      :name-text (text-id rule-trigger-happy-name)
+      :desc-text (text-id rule-trigger-happy-desc)
+      :rule-id 'rule-trigger-happy
+      :rule-type 'rule
+      :duration (seconds 40)
+      :roll-weight 30
+      :counter-goal 50
+      :progress? #t
       )
     )
   )

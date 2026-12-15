@@ -106,6 +106,7 @@
     (rule-gta?                      symbol)
     (rule-onin-curse?               symbol)
     (rule-specialist?               symbol)
+    (rule-trigger-happy?            symbol)
 
     ;; Complications
     (complication-brittle-bones?    symbol)
@@ -287,6 +288,7 @@
   (set! (-> obj rule-gta?)                      #t)
   (set! (-> obj rule-onin-curse?)               #t)
   (set! (-> obj rule-specialist?)               #t)
+  (set! (-> obj rule-trigger-happy?)            #t)
 
   ;; Complications
   (set! (-> obj complication-brittle-bones?)    #t)
@@ -580,6 +582,7 @@
       (('rule-specialist) (-> *complicated-settings* rule-specialist?))
       (('complication-bfg) (-> *complicated-settings* complication-bfg?))
       (('complication-airbender) (-> *complicated-settings* complication-airbender?))
+      (('rule-trigger-happy) (-> *complicated-settings* rule-trigger-happy?))
       (else #t)
       )
     )
@@ -1105,6 +1108,18 @@
       :get-value-fn (lambda () (-> *complicated-settings* rule-specialist?))
       :on-confirm (lambda ((val symbol))
         (set! (-> *complicated-settings* rule-specialist?) val)
+        ;; (complicated-settings-save)
+        )
+      )
+    (new 'static 'mod-menu-generic-boolean-option
+      :name (text-id rule-trigger-happy-name)
+      :desc (text-id rule-trigger-happy-desc)
+      :rule-id 'rule-trigger-happy
+      :truthy-text (text-id progress-on)
+      :falsey-text (text-id progress-off)
+      :get-value-fn (lambda () (-> *complicated-settings* rule-trigger-happy?))
+      :on-confirm (lambda ((val symbol))
+        (set! (-> *complicated-settings* rule-trigger-happy?) val)
         ;; (complicated-settings-save)
         )
       )

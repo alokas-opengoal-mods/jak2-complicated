@@ -1021,6 +1021,8 @@
   (rule-onin-curse-desc #x504b)
   (rule-specialist-name #x504c)
   (rule-specialist-desc #x504d)
+  (rule-trigger-happy-name #x504e)
+  (rule-trigger-happy-desc #x504f)
 
   ;; Complications
   (complication-brittle-bones-name #x6000)
