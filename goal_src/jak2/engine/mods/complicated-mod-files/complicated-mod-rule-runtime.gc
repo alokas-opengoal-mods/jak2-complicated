@@ -1333,7 +1333,7 @@
     (update-rates! (-> *display* target-clock) 0.5)
     )
   (when (mod-rule-active? 'complication-fast-entities)
-    (update-rates! (-> *display* target-clock) 2.0)
+    (update-rates! (-> *display* entity-clock) 2.0)
     (update-rates! (-> *display* part-clock) 2.0)
     )
   (when (mod-rule-active? 'complication-slow-entities)
