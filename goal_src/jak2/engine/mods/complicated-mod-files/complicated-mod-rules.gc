@@ -855,12 +855,10 @@
         )
       (('rule-flop-this)
         (and
-          (or
-            (not (sparse-enemy-level? level-name))
-            (not (and (city-level? level-name)
-                      (<= (get-traffic-alert-level) 0)
-                      ))
-            )
+          (not (sparse-enemy-level? level-name))
+          (not (and (city-level? level-name)
+                    (<= (get-traffic-alert-level) 0)
+                    ))
           (not (in-race?))
           (not (in-bossfight?))
           (not is-minigame?)

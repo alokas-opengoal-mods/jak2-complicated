@@ -1606,9 +1606,6 @@
                    )
                )
             )
-    (when (not (movie?))
-      (target-attack-up *target* 'attack 'explode)
-      )
     #t
     )
   )

@@ -303,11 +303,7 @@
   :trans (behavior ()
     ;; Mod change
     (when (mod-rule-trigger-bus-driver)
-      (set! (-> self hit-points) 0.0)
-      ;; (go-virtual crash)
-      ;; (when (not (movie?))
-      ;;   (target-attack-up *target* 'attack 'explode)
-      ;;   )
+      (go-virtual explode)
       )
 
     ;; Mod change
@@ -551,7 +547,11 @@
       (logclear! (-> self flags) (rigid-body-object-flag persistent player-driving))
       (sound-play-by-spec (static-sound-spec "vehicle-explode") (new-sound-id) (the-as vector #t))
       (sound-play-by-spec (static-sound-spec "vehicle-explo-b") (new-sound-id) (the-as vector #t))
-      (rigid-body-object-method-42 self)
+      ;; Mod change: keep running physics when insta-exploded
+      (if (mod-rule-active? 'complication-bus-driver)
+          ((method-of-type rigid-body-object rigid-body-object-method-42) self)
+          (rigid-body-object-method-42 self)
+          )
       (let ((s4-0 (new 'stack-no-clear 'vector))
             (s5-2 (new 'stack-no-clear 'vector))
             (gp-4 (-> self rbody))

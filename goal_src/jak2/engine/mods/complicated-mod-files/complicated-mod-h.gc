@@ -221,7 +221,7 @@ Process of adding a new condition:
       :rule-type 'rule
       :duration (seconds 45)
       :counter-goal 6
-      :roll-weight 69
+      :roll-weight 40
       :progress? #t
       )
     ;; rule-hitlist
@@ -232,7 +232,7 @@ Process of adding a new condition:
       :rule-type 'rule
       :duration (seconds 50)
       :counter-goal 3
-      :roll-weight 94
+      :roll-weight 20
       :progress? #t
       )
     ;; rule-crate-break
@@ -253,7 +253,7 @@ Process of adding a new condition:
       :rule-id 'complication-brittle-bones
       :rule-type 'complication
       :duration (seconds 30)
-      :roll-weight 12
+      :roll-weight 20
       :progress? #f
       )
     ;; rule-keep-it-low
@@ -294,7 +294,7 @@ Process of adding a new condition:
       :rule-id 'complication-glare
       :rule-type 'complication
       :duration (seconds 45)
-      :roll-weight 72
+      :roll-weight 60
       :progress? #f
       )
     ;; 'rule-flop-this
@@ -304,7 +304,7 @@ Process of adding a new condition:
       :rule-id 'rule-flop-this
       :rule-type 'rule
       :duration (seconds 45)
-      :roll-weight 80
+      :roll-weight 40
       :progress? #f
       )
     ;; complication-bus-driver
@@ -391,7 +391,7 @@ Process of adding a new condition:
       :rule-id 'rule-green-pilled
       :rule-type 'rule
       :duration (seconds 60)
-      :roll-weight 65
+      :roll-weight 50
       :counter-goal 1
       :progress? #f
       )
@@ -577,7 +577,7 @@ Process of adding a new condition:
       :rule-id 'rule-keep-rolling
       :rule-type 'rule
       :duration (seconds 35)
-      :roll-weight 50
+      :roll-weight 20
       :counter-goal 30
       :progress? #t
       )
@@ -748,7 +748,7 @@ Process of adding a new condition:
       :rule-id 'complication-traffic-jam
       :rule-type 'complication
       :duration (seconds 60)
-      :roll-weight 40
+      :roll-weight 50
       :progress? #f
       )
     ;; rule-gem-pressure
@@ -832,7 +832,7 @@ Process of adding a new condition:
       :rule-id 'complication-closeup
       :rule-type 'complication
       :duration (seconds 45)
-      :roll-weight 50
+      :roll-weight 30
       :progress? #f
       )
     ;; complication-flip-swap
@@ -975,7 +975,7 @@ Process of adding a new condition:
       :rule-id 'complication-bfg
       :rule-type 'complication
       :duration (seconds 30)
-      :roll-weight 40
+      :roll-weight 35
       :progress? #f
       )
     ;; complication-airbender
